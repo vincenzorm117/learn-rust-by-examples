@@ -918,3 +918,24 @@ path = "28_sync_extras/246_bounded_channels_and_pools.rs"
 name = "28_sync_extras"
 path = "28_sync_extras/quiz.rs"
 test = false
+
+# 29_networking
+[[bin]]
+name = "247_addresses"
+path = "29_networking/247_addresses.rs"
+[[bin]]
+name = "248_tcp"
+path = "29_networking/248_tcp.rs"
+[[bin]]
+name = "249_line_protocol"
+path = "29_networking/249_line_protocol.rs"
+[[bin]]
+name = "250_udp"
+path = "29_networking/250_udp.rs"
+[[bin]]
+name = "251_http_by_hand"
+path = "29_networking/251_http_by_hand.rs"
+[[test]]
+name = "29_networking"
+path = "29_networking/quiz.rs"
+test = false

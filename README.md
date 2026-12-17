@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 480 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 488 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -418,6 +418,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [Paths and processes](#paths-and-processes) (231-236)
 - [I/O traits](#io-traits) (237-241)
 - [Sync extras](#sync-extras) (242-246)
+- [Networking](#networking) (247-251)
 
 ### rustc and linking
 
@@ -484,3 +485,13 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [246](28_sync_extras/246_bounded_channels_and_pools.rs) Bounded channels and a pool of workers
 
 **Quiz 28:** [8 challenges](28_sync_extras/quiz.rs) ([answers](28_sync_extras/quiz_answers.rs))
+
+### Networking
+
+- [247](29_networking/247_addresses.rs) Addresses
+- [248](29_networking/248_tcp.rs) TCP: a connection between two programs
+- [249](29_networking/249_line_protocol.rs) A server for many clients, speaking in lines
+- [250](29_networking/250_udp.rs) UDP: single messages
+- [251](29_networking/251_http_by_hand.rs) HTTP by hand
+
+**Quiz 29:** [8 challenges](29_networking/quiz.rs) ([answers](29_networking/quiz_answers.rs))
