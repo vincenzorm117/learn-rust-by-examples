@@ -1,0 +1,74 @@
+{
+    // Run or debug the lesson or quiz that is open in the editor: open a file,
+    // pick a configuration in the Run and Debug view, and press F5.
+    // Needs the CodeLLDB extension (vadimcn.vscode-lldb), which builds the
+    // program with cargo first. Works the same in VS Code and Cursor.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Lesson: current file",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": ["build", "--bin=${fileBasenameNoExtension}"]
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // For lessons that are a folder (122, 123): open any file directly
+            // inside the folder, such as its main.rs.
+            "name": "Lesson: current folder",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": ["build", "--bin=${fileDirnameBasename}"]
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // For lessons that read arguments, such as 208: asks for them first.
+            "name": "Lesson: current file, with arguments",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": ["build", "--bin=${fileBasenameNoExtension}"]
+            },
+            "args": "${input:lessonArgs}",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // Runs every challenge in the open quiz, or only the ones whose
+            // name contains the filter you type (for example c03_).
+            "name": "Quiz: current file",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--package=quizzes",
+                    "--test=${fileBasenameNoExtension}"
+                ],
+                "filter": { "kind": "test" }
+            },
+            "args": "${input:quizFilter}",
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "lessonArgs",
+            "type": "promptString",
+            "description": "Arguments for the lesson, separated by spaces",
+            "default": "Ada 3"
+        },
+        {
+            "id": "quizFilter",
+            "type": "promptString",
+            "description": "Only run challenges whose name contains this (for example c03_). Leave empty to run them all.",
+            "default": ""
+        }
+    ]
+}
