@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 448 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 456 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -414,6 +414,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 
 - [rustc and linking](#rustc-and-linking) (213-218)
 - [Cargo and tooling](#cargo-and-tooling) (219-225)
+- [Time](#time) (226-230)
 
 ### rustc and linking
 
@@ -439,3 +440,13 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [225](24_cargo_and_tooling/225_toolbox.rs) The everyday toolbox
 
 **Quiz 24:** [8 challenges](24_cargo_and_tooling/quiz.rs) ([answers](24_cargo_and_tooling/quiz_answers.rs))
+
+### Time
+
+- [226](25_time/226_duration.rs) Duration: a length of time
+- [227](25_time/227_instant.rs) Instant: measuring how long something takes
+- [228](25_time/228_system_time.rs) SystemTime: the time of day
+- [229](25_time/229_sleep_and_timeouts.rs) Sleeping and waiting with a time limit
+- [230](25_time/230_dates_by_hand.rs) From a timestamp to a date
+
+**Quiz 25:** [8 challenges](25_time/quiz.rs) ([answers](25_time/quiz_answers.rs))

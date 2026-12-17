@@ -831,3 +831,24 @@ path = "24_cargo_and_tooling/225_toolbox.rs"
 name = "24_cargo_and_tooling"
 path = "24_cargo_and_tooling/quiz.rs"
 test = false
+
+# 25_time
+[[bin]]
+name = "226_duration"
+path = "25_time/226_duration.rs"
+[[bin]]
+name = "227_instant"
+path = "25_time/227_instant.rs"
+[[bin]]
+name = "228_system_time"
+path = "25_time/228_system_time.rs"
+[[bin]]
+name = "229_sleep_and_timeouts"
+path = "25_time/229_sleep_and_timeouts.rs"
+[[bin]]
+name = "230_dates_by_hand"
+path = "25_time/230_dates_by_hand.rs"
+[[test]]
+name = "25_time"
+path = "25_time/quiz.rs"
+test = false
