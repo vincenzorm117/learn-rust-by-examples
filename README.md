@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 520 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 528 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -410,7 +410,7 @@ Without the script: `cargo test --test 05_ownership`
 
 ## Bonus modules
 
-Optional sections that go beyond the core course. Take them in any order once you have finished it. Sections marked *(macOS)* call libraries that come with macOS through `extern "C"` (lesson 206); on other systems their lessons only print a notice, and their quizzes have no tests.
+Optional sections that go beyond the core course. Take them in any order once you have finished it. Sections marked *(macOS)* call libraries that come with macOS through `extern "C"` (lesson 206); on other systems their lessons only print a notice, and their quizzes have no tests. Sections marked *(crates)* use popular libraries from [crates.io](https://crates.io), which Cargo downloads the first time you build one of them. They sit behind a feature called `crates`, so the rest of the course never builds them; `./run` and `./quiz` turn it on when needed, and without the scripts you add it yourself: `cargo run --features crates --bin 272_serde_basics`.
 
 - [rustc and linking](#rustc-and-linking) (213-218)
 - [Cargo and tooling](#cargo-and-tooling) (219-225)
@@ -423,6 +423,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [SQLite](#sqlite) (257-261) *(macOS)*
 - [zlib and CommonCrypto](#zlib-and-commoncrypto) (262-266) *(macOS)*
 - [CoreFoundation and Objective-C](#corefoundation-and-objective-c) (267-271) *(macOS)*
+- [serde and JSON](#serde-and-json) (272-276) *(crates)*
 
 ### rustc and linking
 
@@ -547,3 +548,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [271](33_macos_corefoundation_objc/271_foundation.rs) Foundation: asking macOS about itself
 
 **Quiz 33:** [8 challenges](33_macos_corefoundation_objc/quiz.rs) ([answers](33_macos_corefoundation_objc/quiz_answers.rs))
+
+### serde and JSON
+
+*Uses the crates serde and serde\_json.*
+
+- [272](34_serde_json/272_serde_basics.rs) serde: turning data into JSON and back
+- [273](34_serde_json/273_serde_errors.rs) When JSON does not fit
+- [274](34_serde_json/274_serde_attributes.rs) Shaping the JSON with attributes
+- [275](34_serde_json/275_serde_enums.rs) Enums in JSON
+- [276](34_serde_json/276_json_values.rs) JSON without a type: Value and json!
+
+**Quiz 34:** [8 challenges](34_serde_json/quiz.rs) ([answers](34_serde_json/quiz_answers.rs))

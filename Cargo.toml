@@ -6,6 +6,17 @@ publish = false
 autobins = false
 autotests = false
 
+# The core course and most bonus sections use only the standard library. The
+# bonus sections about crates (34 and up) need these, so they are optional,
+# and only built with `--features crates`. ./run and ./quiz add that flag by
+# themselves for the lessons and quizzes that have required-features.
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+serde_json = { version = "1.0.157", optional = true }
+
+[features]
+crates = ["dep:serde", "dep:serde_json"]
+
 # Each section is a folder holding its lessons, its quiz (quiz.rs) and worked
 # answers (quiz_answers.rs). Lessons are listed here because they are not in
 # src/bin, so Cargo cannot find them on its own. To add a lesson, add a [[bin]].
@@ -1023,3 +1034,30 @@ path = "33_macos_corefoundation_objc/271_foundation.rs"
 name = "33_macos_corefoundation_objc"
 path = "33_macos_corefoundation_objc/quiz.rs"
 test = false
+
+# 34_serde_json
+[[bin]]
+name = "272_serde_basics"
+path = "34_serde_json/272_serde_basics.rs"
+required-features = ["crates"]
+[[bin]]
+name = "273_serde_errors"
+path = "34_serde_json/273_serde_errors.rs"
+required-features = ["crates"]
+[[bin]]
+name = "274_serde_attributes"
+path = "34_serde_json/274_serde_attributes.rs"
+required-features = ["crates"]
+[[bin]]
+name = "275_serde_enums"
+path = "34_serde_json/275_serde_enums.rs"
+required-features = ["crates"]
+[[bin]]
+name = "276_json_values"
+path = "34_serde_json/276_json_values.rs"
+required-features = ["crates"]
+[[test]]
+name = "34_serde_json"
+path = "34_serde_json/quiz.rs"
+test = false
+required-features = ["crates"]
