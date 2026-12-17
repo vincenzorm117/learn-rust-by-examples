@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 456 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 464 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -415,6 +415,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [rustc and linking](#rustc-and-linking) (213-218)
 - [Cargo and tooling](#cargo-and-tooling) (219-225)
 - [Time](#time) (226-230)
+- [Paths and processes](#paths-and-processes) (231-236)
 
 ### rustc and linking
 
@@ -450,3 +451,14 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [230](25_time/230_dates_by_hand.rs) From a timestamp to a date
 
 **Quiz 25:** [8 challenges](25_time/quiz.rs) ([answers](25_time/quiz_answers.rs))
+
+### Paths and processes
+
+- [231](26_paths_and_processes/231_paths.rs) Path and PathBuf
+- [232](26_paths_and_processes/232_directories.rs) Working with folders
+- [233](26_paths_and_processes/233_metadata.rs) Facts about files
+- [234](26_paths_and_processes/234_environment.rs) The program's environment
+- [235](26_paths_and_processes/235_running_programs.rs) Running other programs
+- [236](26_paths_and_processes/236_pipes.rs) Talking to a running program
+
+**Quiz 26:** [8 challenges](26_paths_and_processes/quiz.rs) ([answers](26_paths_and_processes/quiz_answers.rs))

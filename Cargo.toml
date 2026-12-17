@@ -852,3 +852,27 @@ path = "25_time/230_dates_by_hand.rs"
 name = "25_time"
 path = "25_time/quiz.rs"
 test = false
+
+# 26_paths_and_processes
+[[bin]]
+name = "231_paths"
+path = "26_paths_and_processes/231_paths.rs"
+[[bin]]
+name = "232_directories"
+path = "26_paths_and_processes/232_directories.rs"
+[[bin]]
+name = "233_metadata"
+path = "26_paths_and_processes/233_metadata.rs"
+[[bin]]
+name = "234_environment"
+path = "26_paths_and_processes/234_environment.rs"
+[[bin]]
+name = "235_running_programs"
+path = "26_paths_and_processes/235_running_programs.rs"
+[[bin]]
+name = "236_pipes"
+path = "26_paths_and_processes/236_pipes.rs"
+[[test]]
+name = "26_paths_and_processes"
+path = "26_paths_and_processes/quiz.rs"
+test = false
