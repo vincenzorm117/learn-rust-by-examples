@@ -2,6 +2,8 @@
 
 212 tiny Rust programs, in order. Each one teaches a single new thing, and builds only on the ones before it. After each section, a quiz of small coding challenges lets you test yourself. They are written for people who can already program but are new to Rust, and they use nothing beyond the standard library.
 
+After the core course come optional [bonus modules](#bonus-modules) (lessons 213 and up): how rustc and Cargo build and link programs, more of the standard library, libraries that come with macOS, and popular crates.
+
 ## Getting started
 
 Install Rust from [rustup.rs](https://rustup.rs), then run a lesson by its number:
@@ -43,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 432 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 440 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -82,6 +84,7 @@ Without the script: `cargo test --test 05_ownership`
 - [Macros](#macros) (198-202)
 - [Unsafe Rust](#unsafe-rust) (203-207)
 - [Programs](#programs) (208-212)
+- [Bonus modules](#bonus-modules) (213 and up)
 
 ### Printing
 
@@ -404,3 +407,20 @@ Without the script: `cargo test --test 05_ownership`
 - [212](22_programs/212_calculator.rs) Putting it together: a calculator
 
 **Quiz 22:** [5 challenges](22_programs/quiz.rs) ([answers](22_programs/quiz_answers.rs))
+
+## Bonus modules
+
+Optional sections that go beyond the core course. Take them in any order once you have finished it.
+
+- [rustc and linking](#rustc-and-linking) (213-218)
+
+### rustc and linking
+
+- [213](23_rustc_and_linking/213_rustc_by_hand.rs) Compiling with rustc by hand
+- [214](23_rustc_and_linking/214_what_the_compiler_emits.rs) What the compiler produces
+- [215](23_rustc_and_linking/215_static_linking.rs) Libraries and static linking
+- [216](23_rustc_and_linking/216_c_libraries.rs) Libraries that C can use
+- [217](23_rustc_and_linking/217_dynamic_linking.rs) Dynamic linking
+- [218](23_rustc_and_linking/218_loading_at_run_time.rs) Loading a library while running
+
+**Quiz 23:** [8 challenges](23_rustc_and_linking/quiz.rs) ([answers](23_rustc_and_linking/quiz_answers.rs))

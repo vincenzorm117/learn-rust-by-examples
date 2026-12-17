@@ -780,3 +780,27 @@ path = "22_programs/212_calculator.rs"
 name = "22_programs"
 path = "22_programs/quiz.rs"
 test = false
+
+# 23_rustc_and_linking
+[[bin]]
+name = "213_rustc_by_hand"
+path = "23_rustc_and_linking/213_rustc_by_hand.rs"
+[[bin]]
+name = "214_what_the_compiler_emits"
+path = "23_rustc_and_linking/214_what_the_compiler_emits.rs"
+[[bin]]
+name = "215_static_linking"
+path = "23_rustc_and_linking/215_static_linking.rs"
+[[bin]]
+name = "216_c_libraries"
+path = "23_rustc_and_linking/216_c_libraries.rs"
+[[bin]]
+name = "217_dynamic_linking"
+path = "23_rustc_and_linking/217_dynamic_linking.rs"
+[[bin]]
+name = "218_loading_at_run_time"
+path = "23_rustc_and_linking/218_loading_at_run_time.rs"
+[[test]]
+name = "23_rustc_and_linking"
+path = "23_rustc_and_linking/quiz.rs"
+test = false
