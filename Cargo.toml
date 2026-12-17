@@ -897,3 +897,24 @@ path = "27_io_traits/241_your_own_reader_and_writer.rs"
 name = "27_io_traits"
 path = "27_io_traits/quiz.rs"
 test = false
+
+# 28_sync_extras
+[[bin]]
+name = "242_once_lock"
+path = "28_sync_extras/242_once_lock.rs"
+[[bin]]
+name = "243_lazy_lock"
+path = "28_sync_extras/243_lazy_lock.rs"
+[[bin]]
+name = "244_condvar"
+path = "28_sync_extras/244_condvar.rs"
+[[bin]]
+name = "245_barrier"
+path = "28_sync_extras/245_barrier.rs"
+[[bin]]
+name = "246_bounded_channels_and_pools"
+path = "28_sync_extras/246_bounded_channels_and_pools.rs"
+[[test]]
+name = "28_sync_extras"
+path = "28_sync_extras/quiz.rs"
+test = false

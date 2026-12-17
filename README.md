@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 472 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 480 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -417,6 +417,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [Time](#time) (226-230)
 - [Paths and processes](#paths-and-processes) (231-236)
 - [I/O traits](#io-traits) (237-241)
+- [Sync extras](#sync-extras) (242-246)
 
 ### rustc and linking
 
@@ -473,3 +474,13 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [241](27_io_traits/241_your_own_reader_and_writer.rs) Your own readers and writers
 
 **Quiz 27:** [8 challenges](27_io_traits/quiz.rs) ([answers](27_io_traits/quiz_answers.rs))
+
+### Sync extras
+
+- [242](28_sync_extras/242_once_lock.rs) OnceLock: set once, read many times
+- [243](28_sync_extras/243_lazy_lock.rs) LazyLock: a static computed on first use
+- [244](28_sync_extras/244_condvar.rs) Condvar: waiting until something is true
+- [245](28_sync_extras/245_barrier.rs) Barrier: waiting for each other
+- [246](28_sync_extras/246_bounded_channels_and_pools.rs) Bounded channels and a pool of workers
+
+**Quiz 28:** [8 challenges](28_sync_extras/quiz.rs) ([answers](28_sync_extras/quiz_answers.rs))
