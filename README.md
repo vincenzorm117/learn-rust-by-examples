@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 488 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 496 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -410,7 +410,7 @@ Without the script: `cargo test --test 05_ownership`
 
 ## Bonus modules
 
-Optional sections that go beyond the core course. Take them in any order once you have finished it.
+Optional sections that go beyond the core course. Take them in any order once you have finished it. Sections marked *(macOS)* call libraries that come with macOS through `extern "C"` (lesson 206); on other systems their lessons only print a notice, and their quizzes have no tests.
 
 - [rustc and linking](#rustc-and-linking) (213-218)
 - [Cargo and tooling](#cargo-and-tooling) (219-225)
@@ -419,6 +419,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [I/O traits](#io-traits) (237-241)
 - [Sync extras](#sync-extras) (242-246)
 - [Networking](#networking) (247-251)
+- [libSystem](#libsystem) (252-256) *(macOS)*
 
 ### rustc and linking
 
@@ -495,3 +496,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [251](29_networking/251_http_by_hand.rs) HTTP by hand
 
 **Quiz 29:** [8 challenges](29_networking/quiz.rs) ([answers](29_networking/quiz_answers.rs))
+
+### libSystem
+
+*Needs macOS.*
+
+- [252](30_macos_libsystem/252_process_ids.rs) libSystem: the C library under std
+- [253](30_macos_libsystem/253_uname.rs) C structs: uname
+- [254](30_macos_libsystem/254_sysctl.rs) sysctl: asking the kernel
+- [255](30_macos_libsystem/255_local_time.rs) Local time with localtime\_r and strftime
+- [256](30_macos_libsystem/256_errno.rs) When C functions fail: errno
+
+**Quiz 30:** [8 challenges](30_macos_libsystem/quiz.rs) ([answers](30_macos_libsystem/quiz_answers.rs))

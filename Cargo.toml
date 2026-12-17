@@ -939,3 +939,24 @@ path = "29_networking/251_http_by_hand.rs"
 name = "29_networking"
 path = "29_networking/quiz.rs"
 test = false
+
+# 30_macos_libsystem
+[[bin]]
+name = "252_process_ids"
+path = "30_macos_libsystem/252_process_ids.rs"
+[[bin]]
+name = "253_uname"
+path = "30_macos_libsystem/253_uname.rs"
+[[bin]]
+name = "254_sysctl"
+path = "30_macos_libsystem/254_sysctl.rs"
+[[bin]]
+name = "255_local_time"
+path = "30_macos_libsystem/255_local_time.rs"
+[[bin]]
+name = "256_errno"
+path = "30_macos_libsystem/256_errno.rs"
+[[test]]
+name = "30_macos_libsystem"
+path = "30_macos_libsystem/quiz.rs"
+test = false
