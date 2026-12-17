@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run a lesson by number: ./run 47
+# Anything after the number is passed to the program: ./run 208 hello
+cd "$(dirname "$0")" || exit 1
+
+case "$1" in
+    ''|*[!0-9]*) echo "usage: ./run <lesson number> [arguments]" >&2; exit 2 ;;
+esac
+
+# Strip leading zeros so that 47 and 047 both work.
+number=$(printf '%s' "$1" | sed 's/^0*//')
+shift
+prefix=$(printf '%03d' "${number:-0}")
+
+for path in src/bin/"$prefix"_*; do
+    [ -e "$path" ] || { echo "no lesson $prefix" >&2; exit 2; }
+    exec cargo run --quiet --bin "$(basename "$path" .rs)" -- "$@"
+done
