@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 440 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 448 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -413,6 +413,7 @@ Without the script: `cargo test --test 05_ownership`
 Optional sections that go beyond the core course. Take them in any order once you have finished it.
 
 - [rustc and linking](#rustc-and-linking) (213-218)
+- [Cargo and tooling](#cargo-and-tooling) (219-225)
 
 ### rustc and linking
 
@@ -424,3 +425,17 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [218](23_rustc_and_linking/218_loading_at_run_time.rs) Loading a library while running
 
 **Quiz 23:** [8 challenges](23_rustc_and_linking/quiz.rs) ([answers](23_rustc_and_linking/quiz_answers.rs))
+
+### Cargo and tooling
+
+These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_and_tooling/demo), which you can also build yourself.
+
+- [219](24_cargo_and_tooling/219_what_cargo_does.rs) What Cargo does for you
+- [220](24_cargo_and_tooling/220_profiles.rs) Profiles: debug, release and your own
+- [221](24_cargo_and_tooling/221_workspaces.rs) Packages, workspaces and path dependencies
+- [222](24_cargo_and_tooling/222_features.rs) Features: optional parts of a crate
+- [223](24_cargo_and_tooling/223_build_scripts.rs) Build scripts
+- [224](24_cargo_and_tooling/224_docs_and_doctests.rs) Documentation and doctests
+- [225](24_cargo_and_tooling/225_toolbox.rs) The everyday toolbox
+
+**Quiz 24:** [8 challenges](24_cargo_and_tooling/quiz.rs) ([answers](24_cargo_and_tooling/quiz_answers.rs))

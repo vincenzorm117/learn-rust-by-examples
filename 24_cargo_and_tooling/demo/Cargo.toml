@@ -1,0 +1,21 @@
+# A small workspace for lessons 219-224: two packages that are built together
+# and share one target folder and one Cargo.lock.
+#
+# Try it: cargo run --manifest-path 24_cargo_and_tooling/demo/Cargo.toml -p app
+
+[workspace]
+members = ["app", "shapes"]
+resolver = "3"
+
+# Profiles belong to the workspace, not to its packages (lesson 220).
+[profile.release]
+opt-level = 3
+
+# A profile of our own, starting from release: the smallest program possible.
+[profile.small]
+inherits = "release"
+opt-level = "z"     # optimise for size instead of speed
+lto = true          # optimise across crates, at link time
+codegen-units = 1   # compile as one unit: slower, but smaller
+panic = "abort"     # no unwinding code
+strip = true        # leave out symbol names

@@ -804,3 +804,30 @@ path = "23_rustc_and_linking/218_loading_at_run_time.rs"
 name = "23_rustc_and_linking"
 path = "23_rustc_and_linking/quiz.rs"
 test = false
+
+# 24_cargo_and_tooling
+[[bin]]
+name = "219_what_cargo_does"
+path = "24_cargo_and_tooling/219_what_cargo_does.rs"
+[[bin]]
+name = "220_profiles"
+path = "24_cargo_and_tooling/220_profiles.rs"
+[[bin]]
+name = "221_workspaces"
+path = "24_cargo_and_tooling/221_workspaces.rs"
+[[bin]]
+name = "222_features"
+path = "24_cargo_and_tooling/222_features.rs"
+[[bin]]
+name = "223_build_scripts"
+path = "24_cargo_and_tooling/223_build_scripts.rs"
+[[bin]]
+name = "224_docs_and_doctests"
+path = "24_cargo_and_tooling/224_docs_and_doctests.rs"
+[[bin]]
+name = "225_toolbox"
+path = "24_cargo_and_tooling/225_toolbox.rs"
+[[test]]
+name = "24_cargo_and_tooling"
+path = "24_cargo_and_tooling/quiz.rs"
+test = false

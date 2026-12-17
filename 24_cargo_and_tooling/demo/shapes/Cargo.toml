@@ -1,0 +1,10 @@
+[package]
+name = "shapes"
+version = "0.3.1"
+edition = "2024"
+publish = false
+
+# Optional parts of the library, off unless someone turns them on (lesson 222).
+[features]
+default = []
+describe = []
