@@ -17,6 +17,21 @@ Without the script (on Windows, for example), use the full name:
 cargo run --bin 001_hello_world
 ```
 
+## Layout
+
+Each section has its own folder, holding its lessons in order, followed by its quiz and the worked answers:
+
+```text
+01_printing/
+    001_hello_world.rs
+    ...
+    008_print_to_stderr.rs
+    quiz.rs            # ./quiz 1
+    quiz_answers.rs
+02_variables/
+...
+```
+
 ## How to use a lesson
 
 1. Open the file and read the comment at the top, then the code.
@@ -35,13 +50,13 @@ Each section ends with a quiz, 432 challenges in all. The early quizzes have man
 ./quiz 5 3    # check only challenge 3, with full details
 ```
 
-1. Open the quiz file, such as `quizzes/tests/05_ownership.rs`.
+1. Open the quiz file in the section folder, such as `05_ownership/quiz.rs`.
 2. Replace each `todo!()` with your own code. Every challenge names the lesson to go back to if you are stuck.
 3. Run the quiz as often as you like. It lists each challenge as `ok`, `todo` or `FAILED`, and shows your score.
 
-Worked answers are in `quizzes/solutions`. To start a quiz again, run `git restore quizzes/tests/05_ownership.rs`.
+Worked answers are next to each quiz, in `quiz_answers.rs`. To start a quiz again, run `git restore 05_ownership/quiz.rs`.
 
-Without the script: `cargo test -p quizzes --test 05_ownership`
+Without the script: `cargo test --test 05_ownership`
 
 ## Lessons
 
@@ -70,322 +85,322 @@ Without the script: `cargo test -p quizzes --test 05_ownership`
 
 ### Printing
 
-- [001](src/bin/001_hello_world.rs) Hello, world
-- [002](src/bin/002_comments.rs) Comments
-- [003](src/bin/003_print_placeholders.rs) Placeholders in println!
-- [004](src/bin/004_inline_names.rs) Names inside placeholders
-- [005](src/bin/005_debug_printing.rs) Debug printing with {:?}
-- [006](src/bin/006_width_and_alignment.rs) Width and alignment
-- [007](src/bin/007_precision.rs) Precision
-- [008](src/bin/008_print_to_stderr.rs) eprintln! and print!
+- [001](01_printing/001_hello_world.rs) Hello, world
+- [002](01_printing/002_comments.rs) Comments
+- [003](01_printing/003_print_placeholders.rs) Placeholders in println!
+- [004](01_printing/004_inline_names.rs) Names inside placeholders
+- [005](01_printing/005_debug_printing.rs) Debug printing with {:?}
+- [006](01_printing/006_width_and_alignment.rs) Width and alignment
+- [007](01_printing/007_precision.rs) Precision
+- [008](01_printing/008_print_to_stderr.rs) eprintln! and print!
 
-**Quiz 1:** [20 challenges](quizzes/tests/01_printing.rs) ([answers](quizzes/solutions/01_printing.rs))
+**Quiz 1:** [20 challenges](01_printing/quiz.rs) ([answers](01_printing/quiz_answers.rs))
 
 ### Variables
 
-- [009](src/bin/009_let.rs) Creating variables with let
-- [010](src/bin/010_immutable_by_default.rs) Variables are immutable by default
-- [011](src/bin/011_mut.rs) Opting in to change with mut
-- [012](src/bin/012_shadowing.rs) Reusing a name: shadowing
-- [013](src/bin/013_type_annotations.rs) Writing types explicitly
-- [014](src/bin/014_const.rs) Constants
-- [015](src/bin/015_static.rs) Statics
-- [016](src/bin/016_unused_variables.rs) Unused variables and underscores
+- [009](02_variables/009_let.rs) Creating variables with let
+- [010](02_variables/010_immutable_by_default.rs) Variables are immutable by default
+- [011](02_variables/011_mut.rs) Opting in to change with mut
+- [012](02_variables/012_shadowing.rs) Reusing a name: shadowing
+- [013](02_variables/013_type_annotations.rs) Writing types explicitly
+- [014](02_variables/014_const.rs) Constants
+- [015](02_variables/015_static.rs) Statics
+- [016](02_variables/016_unused_variables.rs) Unused variables and underscores
 
-**Quiz 2:** [20 challenges](quizzes/tests/02_variables.rs) ([answers](quizzes/solutions/02_variables.rs))
+**Quiz 2:** [20 challenges](02_variables/quiz.rs) ([answers](02_variables/quiz_answers.rs))
 
 ### Basic types
 
-- [017](src/bin/017_integer_types.rs) Integer types
-- [018](src/bin/018_integer_literals.rs) Ways to write integers
-- [019](src/bin/019_integer_division.rs) Integer division and remainder
-- [020](src/bin/020_floats.rs) Floating-point numbers
-- [021](src/bin/021_bool.rs) Booleans
-- [022](src/bin/022_char.rs) Characters
-- [023](src/bin/023_as_casts.rs) Converting numbers with as
-- [024](src/bin/024_overflow.rs) Integer overflow panics
-- [025](src/bin/025_checked_math.rs) checked\_add: detecting overflow
-- [026](src/bin/026_wrapping_and_saturating.rs) Choosing what overflow does
-- [027](src/bin/027_bit_operations.rs) Bit operations
-- [028](src/bin/028_tuples.rs) Tuples
-- [029](src/bin/029_unit.rs) The unit type ()
+- [017](03_basic_types/017_integer_types.rs) Integer types
+- [018](03_basic_types/018_integer_literals.rs) Ways to write integers
+- [019](03_basic_types/019_integer_division.rs) Integer division and remainder
+- [020](03_basic_types/020_floats.rs) Floating-point numbers
+- [021](03_basic_types/021_bool.rs) Booleans
+- [022](03_basic_types/022_char.rs) Characters
+- [023](03_basic_types/023_as_casts.rs) Converting numbers with as
+- [024](03_basic_types/024_overflow.rs) Integer overflow panics
+- [025](03_basic_types/025_checked_math.rs) checked\_add: detecting overflow
+- [026](03_basic_types/026_wrapping_and_saturating.rs) Choosing what overflow does
+- [027](03_basic_types/027_bit_operations.rs) Bit operations
+- [028](03_basic_types/028_tuples.rs) Tuples
+- [029](03_basic_types/029_unit.rs) The unit type ()
 
-**Quiz 3:** [35 challenges](quizzes/tests/03_basic_types.rs) ([answers](quizzes/solutions/03_basic_types.rs))
+**Quiz 3:** [35 challenges](03_basic_types/quiz.rs) ([answers](03_basic_types/quiz_answers.rs))
 
 ### Functions and control flow
 
-- [030](src/bin/030_functions.rs) Defining functions
-- [031](src/bin/031_parameters.rs) Parameters
-- [032](src/bin/032_return_values.rs) Return values
-- [033](src/bin/033_block_expressions.rs) Blocks have values
-- [034](src/bin/034_if_else.rs) if and else
-- [035](src/bin/035_if_is_an_expression.rs) if produces a value
-- [036](src/bin/036_loop.rs) loop and break
-- [037](src/bin/037_break_with_value.rs) loop can return a value
-- [038](src/bin/038_while.rs) while
-- [039](src/bin/039_for_and_ranges.rs) for loops over ranges
-- [040](src/bin/040_inclusive_ranges.rs) Inclusive ranges
-- [041](src/bin/041_rev_and_step_by.rs) Counting down and in steps
-- [042](src/bin/042_continue.rs) continue
-- [043](src/bin/043_loop_labels.rs) Loop labels
-- [044](src/bin/044_never_type.rs) Functions that never return
+- [030](04_functions_and_flow/030_functions.rs) Defining functions
+- [031](04_functions_and_flow/031_parameters.rs) Parameters
+- [032](04_functions_and_flow/032_return_values.rs) Return values
+- [033](04_functions_and_flow/033_block_expressions.rs) Blocks have values
+- [034](04_functions_and_flow/034_if_else.rs) if and else
+- [035](04_functions_and_flow/035_if_is_an_expression.rs) if produces a value
+- [036](04_functions_and_flow/036_loop.rs) loop and break
+- [037](04_functions_and_flow/037_break_with_value.rs) loop can return a value
+- [038](04_functions_and_flow/038_while.rs) while
+- [039](04_functions_and_flow/039_for_and_ranges.rs) for loops over ranges
+- [040](04_functions_and_flow/040_inclusive_ranges.rs) Inclusive ranges
+- [041](04_functions_and_flow/041_rev_and_step_by.rs) Counting down and in steps
+- [042](04_functions_and_flow/042_continue.rs) continue
+- [043](04_functions_and_flow/043_loop_labels.rs) Loop labels
+- [044](04_functions_and_flow/044_never_type.rs) Functions that never return
 
-**Quiz 4:** [35 challenges](quizzes/tests/04_functions_and_flow.rs) ([answers](quizzes/solutions/04_functions_and_flow.rs))
+**Quiz 4:** [35 challenges](04_functions_and_flow/quiz.rs) ([answers](04_functions_and_flow/quiz_answers.rs))
 
 ### Ownership and borrowing
 
-- [045](src/bin/045_scope_and_drop.rs) Values are cleaned up when their owner's scope ends
-- [046](src/bin/046_string_on_the_heap.rs) What a String is made of
-- [047](src/bin/047_move.rs) Assigning a String moves it
-- [048](src/bin/048_clone.rs) clone makes a real copy
-- [049](src/bin/049_copy_types.rs) Simple values are copied, not moved
-- [050](src/bin/050_move_into_function.rs) Passing a value to a function moves it
-- [051](src/bin/051_borrowing.rs) Borrowing with &
-- [052](src/bin/052_references_are_read_only.rs) Shared references cannot change the value
-- [053](src/bin/053_mutable_references.rs) Changing a borrowed value with &mut
-- [054](src/bin/054_dereferencing.rs) Reaching the value behind a reference with \*
-- [055](src/bin/055_one_mutable_borrow.rs) Only one &mut at a time
-- [056](src/bin/056_shared_or_mutable.rs) Either many readers or one writer
-- [057](src/bin/057_when_borrows_end.rs) A borrow ends at its last use
-- [058](src/bin/058_no_dangling.rs) References can never outlive the value
-- [059](src/bin/059_mem_take_and_replace.rs) Taking a value out of a &mut
+- [045](05_ownership/045_scope_and_drop.rs) Values are cleaned up when their owner's scope ends
+- [046](05_ownership/046_string_on_the_heap.rs) What a String is made of
+- [047](05_ownership/047_move.rs) Assigning a String moves it
+- [048](05_ownership/048_clone.rs) clone makes a real copy
+- [049](05_ownership/049_copy_types.rs) Simple values are copied, not moved
+- [050](05_ownership/050_move_into_function.rs) Passing a value to a function moves it
+- [051](05_ownership/051_borrowing.rs) Borrowing with &
+- [052](05_ownership/052_references_are_read_only.rs) Shared references cannot change the value
+- [053](05_ownership/053_mutable_references.rs) Changing a borrowed value with &mut
+- [054](05_ownership/054_dereferencing.rs) Reaching the value behind a reference with \*
+- [055](05_ownership/055_one_mutable_borrow.rs) Only one &mut at a time
+- [056](05_ownership/056_shared_or_mutable.rs) Either many readers or one writer
+- [057](05_ownership/057_when_borrows_end.rs) A borrow ends at its last use
+- [058](05_ownership/058_no_dangling.rs) References can never outlive the value
+- [059](05_ownership/059_mem_take_and_replace.rs) Taking a value out of a &mut
 
-**Quiz 5:** [28 challenges](quizzes/tests/05_ownership.rs) ([answers](quizzes/solutions/05_ownership.rs))
+**Quiz 5:** [28 challenges](05_ownership/quiz.rs) ([answers](05_ownership/quiz_answers.rs))
 
 ### Arrays, slices and strings
 
-- [060](src/bin/060_arrays.rs) Arrays
-- [061](src/bin/061_bounds_checks.rs) Indexing is always checked
-- [062](src/bin/062_iterating_arrays.rs) Looping over an array
-- [063](src/bin/063_slices.rs) Slices: a view of part of an array
-- [064](src/bin/064_mutable_slices.rs) Changing data through a slice
-- [065](src/bin/065_str_and_string.rs) &str and String
-- [066](src/bin/066_str_parameters.rs) Prefer &str for parameters
-- [067](src/bin/067_building_strings.rs) Building up text
-- [068](src/bin/068_utf8.rs) Strings are UTF-8, so there is no s[0]
-- [069](src/bin/069_chars_and_bytes.rs) Going through a string
-- [070](src/bin/070_searching_strings.rs) Searching and splitting text
-- [071](src/bin/071_parsing.rs) Turning text into values
-- [072](src/bin/072_string_literals.rs) Special string literals
+- [060](06_arrays_slices_strings/060_arrays.rs) Arrays
+- [061](06_arrays_slices_strings/061_bounds_checks.rs) Indexing is always checked
+- [062](06_arrays_slices_strings/062_iterating_arrays.rs) Looping over an array
+- [063](06_arrays_slices_strings/063_slices.rs) Slices: a view of part of an array
+- [064](06_arrays_slices_strings/064_mutable_slices.rs) Changing data through a slice
+- [065](06_arrays_slices_strings/065_str_and_string.rs) &str and String
+- [066](06_arrays_slices_strings/066_str_parameters.rs) Prefer &str for parameters
+- [067](06_arrays_slices_strings/067_building_strings.rs) Building up text
+- [068](06_arrays_slices_strings/068_utf8.rs) Strings are UTF-8, so there is no s[0]
+- [069](06_arrays_slices_strings/069_chars_and_bytes.rs) Going through a string
+- [070](06_arrays_slices_strings/070_searching_strings.rs) Searching and splitting text
+- [071](06_arrays_slices_strings/071_parsing.rs) Turning text into values
+- [072](06_arrays_slices_strings/072_string_literals.rs) Special string literals
 
-**Quiz 6:** [35 challenges](quizzes/tests/06_arrays_slices_strings.rs) ([answers](quizzes/solutions/06_arrays_slices_strings.rs))
+**Quiz 6:** [35 challenges](06_arrays_slices_strings/quiz.rs) ([answers](06_arrays_slices_strings/quiz_answers.rs))
 
 ### Structs
 
-- [073](src/bin/073_structs.rs) Structs
-- [074](src/bin/074_struct_mutation.rs) Changing struct fields
-- [075](src/bin/075_struct_shorthand.rs) Field shorthand and update syntax
-- [076](src/bin/076_tuple_and_unit_structs.rs) Tuple structs and unit structs
-- [077](src/bin/077_methods.rs) Methods
-- [078](src/bin/078_self_kinds.rs) &self, &mut self and self
-- [079](src/bin/079_associated_functions.rs) Functions without self
-- [080](src/bin/080_derive_debug.rs) Printing your own structs
-- [081](src/bin/081_derive_more.rs) Deriving copying and comparing
+- [073](07_structs/073_structs.rs) Structs
+- [074](07_structs/074_struct_mutation.rs) Changing struct fields
+- [075](07_structs/075_struct_shorthand.rs) Field shorthand and update syntax
+- [076](07_structs/076_tuple_and_unit_structs.rs) Tuple structs and unit structs
+- [077](07_structs/077_methods.rs) Methods
+- [078](07_structs/078_self_kinds.rs) &self, &mut self and self
+- [079](07_structs/079_associated_functions.rs) Functions without self
+- [080](07_structs/080_derive_debug.rs) Printing your own structs
+- [081](07_structs/081_derive_more.rs) Deriving copying and comparing
 
-**Quiz 7:** [20 challenges](quizzes/tests/07_structs.rs) ([answers](quizzes/solutions/07_structs.rs))
+**Quiz 7:** [20 challenges](07_structs/quiz.rs) ([answers](07_structs/quiz_answers.rs))
 
 ### Enums and pattern matching
 
-- [082](src/bin/082_enums.rs) Enums
-- [083](src/bin/083_enums_with_data.rs) Variants can carry data
-- [084](src/bin/084_match.rs) match
-- [085](src/bin/085_exhaustive_match.rs) match must cover every case
-- [086](src/bin/086_or_and_range_patterns.rs) Several values in one pattern
-- [087](src/bin/087_option.rs) Option: a value that may be missing
-- [088](src/bin/088_option_methods.rs) Handling Option without match
-- [089](src/bin/089_if_let.rs) if let
-- [090](src/bin/090_while_let.rs) while let
-- [091](src/bin/091_let_else.rs) let else
-- [092](src/bin/092_match_guards.rs) Extra conditions in match
-- [093](src/bin/093_at_bindings.rs) Naming a matched value with @
-- [094](src/bin/094_destructuring.rs) Taking structures apart
-- [095](src/bin/095_partial_moves.rs) Moving only some fields out
-- [096](src/bin/096_enum_methods.rs) Methods on enums, and matches!
+- [082](08_enums_and_patterns/082_enums.rs) Enums
+- [083](08_enums_and_patterns/083_enums_with_data.rs) Variants can carry data
+- [084](08_enums_and_patterns/084_match.rs) match
+- [085](08_enums_and_patterns/085_exhaustive_match.rs) match must cover every case
+- [086](08_enums_and_patterns/086_or_and_range_patterns.rs) Several values in one pattern
+- [087](08_enums_and_patterns/087_option.rs) Option: a value that may be missing
+- [088](08_enums_and_patterns/088_option_methods.rs) Handling Option without match
+- [089](08_enums_and_patterns/089_if_let.rs) if let
+- [090](08_enums_and_patterns/090_while_let.rs) while let
+- [091](08_enums_and_patterns/091_let_else.rs) let else
+- [092](08_enums_and_patterns/092_match_guards.rs) Extra conditions in match
+- [093](08_enums_and_patterns/093_at_bindings.rs) Naming a matched value with @
+- [094](08_enums_and_patterns/094_destructuring.rs) Taking structures apart
+- [095](08_enums_and_patterns/095_partial_moves.rs) Moving only some fields out
+- [096](08_enums_and_patterns/096_enum_methods.rs) Methods on enums, and matches!
 
-**Quiz 8:** [29 challenges](quizzes/tests/08_enums_and_patterns.rs) ([answers](quizzes/solutions/08_enums_and_patterns.rs))
+**Quiz 8:** [29 challenges](08_enums_and_patterns/quiz.rs) ([answers](08_enums_and_patterns/quiz_answers.rs))
 
 ### Collections
 
-- [097](src/bin/097_vec.rs) Vec: a growable list
-- [098](src/bin/098_vec_access.rs) Reading, inserting and removing
-- [099](src/bin/099_iterating_vec.rs) Three ways to loop over a Vec
-- [100](src/bin/100_sorting.rs) Sorting
-- [101](src/bin/101_vec_bulk_edits.rs) Changing many elements at once
-- [102](src/bin/102_vecdeque.rs) VecDeque: a queue
-- [103](src/bin/103_hashmap.rs) HashMap: look up by key
-- [104](src/bin/104_entry_api.rs) Update or insert with entry
-- [105](src/bin/105_hashset.rs) HashSet: unique values
-- [106](src/bin/106_btreemap.rs) BTreeMap: a sorted map
-- [107](src/bin/107_binary_heap.rs) BinaryHeap: largest first
+- [097](09_collections/097_vec.rs) Vec: a growable list
+- [098](09_collections/098_vec_access.rs) Reading, inserting and removing
+- [099](09_collections/099_iterating_vec.rs) Three ways to loop over a Vec
+- [100](09_collections/100_sorting.rs) Sorting
+- [101](09_collections/101_vec_bulk_edits.rs) Changing many elements at once
+- [102](09_collections/102_vecdeque.rs) VecDeque: a queue
+- [103](09_collections/103_hashmap.rs) HashMap: look up by key
+- [104](09_collections/104_entry_api.rs) Update or insert with entry
+- [105](09_collections/105_hashset.rs) HashSet: unique values
+- [106](09_collections/106_btreemap.rs) BTreeMap: a sorted map
+- [107](09_collections/107_binary_heap.rs) BinaryHeap: largest first
 
-**Quiz 9:** [26 challenges](quizzes/tests/09_collections.rs) ([answers](quizzes/solutions/09_collections.rs))
+**Quiz 9:** [26 challenges](09_collections/quiz.rs) ([answers](09_collections/quiz_answers.rs))
 
 ### Error handling
 
-- [108](src/bin/108_panic.rs) panic!: giving up
-- [109](src/bin/109_result.rs) Result: success or an error
-- [110](src/bin/110_unwrap_and_expect.rs) unwrap and expect
-- [111](src/bin/111_question_mark.rs) Passing errors up with ?
-- [112](src/bin/112_main_returns_result.rs) main can return a Result
-- [113](src/bin/113_question_mark_on_option.rs) ? with Option
-- [114](src/bin/114_converting_errors.rs) Converting between Option, Result and error types
-- [115](src/bin/115_error_enums.rs) Your own error type
-- [116](src/bin/116_from_for_errors.rs) Letting ? convert errors
-- [117](src/bin/117_box_dyn_error.rs) Box\<dyn Error\>: any error at all
-- [118](src/bin/118_collecting_results.rs) Many results at once
+- [108](10_errors/108_panic.rs) panic!: giving up
+- [109](10_errors/109_result.rs) Result: success or an error
+- [110](10_errors/110_unwrap_and_expect.rs) unwrap and expect
+- [111](10_errors/111_question_mark.rs) Passing errors up with ?
+- [112](10_errors/112_main_returns_result.rs) main can return a Result
+- [113](10_errors/113_question_mark_on_option.rs) ? with Option
+- [114](10_errors/114_converting_errors.rs) Converting between Option, Result and error types
+- [115](10_errors/115_error_enums.rs) Your own error type
+- [116](10_errors/116_from_for_errors.rs) Letting ? convert errors
+- [117](10_errors/117_box_dyn_error.rs) Box\<dyn Error\>: any error at all
+- [118](10_errors/118_collecting_results.rs) Many results at once
 
-**Quiz 10:** [20 challenges](quizzes/tests/10_errors.rs) ([answers](quizzes/solutions/10_errors.rs))
+**Quiz 10:** [20 challenges](10_errors/quiz.rs) ([answers](10_errors/quiz_answers.rs))
 
 ### Modules
 
-- [119](src/bin/119_modules.rs) Modules and pub
-- [120](src/bin/120_use.rs) use: shorter paths
-- [121](src/bin/121_private_fields.rs) Private struct fields
-- [122](src/bin/122_module_files/main.rs) A module in its own file
-- [123](src/bin/123_nested_modules/main.rs) Nested modules, super and re-exports
+- [119](11_modules/119_modules.rs) Modules and pub
+- [120](11_modules/120_use.rs) use: shorter paths
+- [121](11_modules/121_private_fields.rs) Private struct fields
+- [122](11_modules/122_module_files/main.rs) A module in its own file
+- [123](11_modules/123_nested_modules/main.rs) Nested modules, super and re-exports
 
-**Quiz 11:** [10 challenges](quizzes/tests/11_modules.rs) ([answers](quizzes/solutions/11_modules.rs))
+**Quiz 11:** [10 challenges](11_modules/quiz.rs) ([answers](11_modules/quiz_answers.rs))
 
 ### Generics and traits
 
-- [124](src/bin/124_generic_functions.rs) Generic functions
-- [125](src/bin/125_generic_types.rs) Generic structs
-- [126](src/bin/126_traits.rs) Traits: shared behaviour
-- [127](src/bin/127_trait_bounds.rs) Trait bounds
-- [128](src/bin/128_where_clauses.rs) where clauses
-- [129](src/bin/129_default_methods.rs) Default methods in traits
-- [130](src/bin/130_impl_trait.rs) impl Trait in signatures
-- [131](src/bin/131_dyn_trait.rs) dyn Trait: choosing at run time
-- [132](src/bin/132_associated_types.rs) Associated types
-- [133](src/bin/133_associated_consts.rs) Constants and functions on traits
-- [134](src/bin/134_display.rs) Implementing Display
-- [135](src/bin/135_from_and_into.rs) From and Into
-- [136](src/bin/136_try_from.rs) TryFrom: conversions that can fail
-- [137](src/bin/137_default.rs) Default values
-- [138](src/bin/138_operator_overloading.rs) Operators are traits
-- [139](src/bin/139_ordering.rs) Making types comparable
-- [140](src/bin/140_supertraits.rs) Supertraits
-- [141](src/bin/141_newtype.rs) The orphan rule and the newtype pattern
-- [142](src/bin/142_const_generics.rs) Const generics
-- [143](src/bin/143_blanket_impls.rs) Implementing a trait for every type that fits
+- [124](12_generics_and_traits/124_generic_functions.rs) Generic functions
+- [125](12_generics_and_traits/125_generic_types.rs) Generic structs
+- [126](12_generics_and_traits/126_traits.rs) Traits: shared behaviour
+- [127](12_generics_and_traits/127_trait_bounds.rs) Trait bounds
+- [128](12_generics_and_traits/128_where_clauses.rs) where clauses
+- [129](12_generics_and_traits/129_default_methods.rs) Default methods in traits
+- [130](12_generics_and_traits/130_impl_trait.rs) impl Trait in signatures
+- [131](12_generics_and_traits/131_dyn_trait.rs) dyn Trait: choosing at run time
+- [132](12_generics_and_traits/132_associated_types.rs) Associated types
+- [133](12_generics_and_traits/133_associated_consts.rs) Constants and functions on traits
+- [134](12_generics_and_traits/134_display.rs) Implementing Display
+- [135](12_generics_and_traits/135_from_and_into.rs) From and Into
+- [136](12_generics_and_traits/136_try_from.rs) TryFrom: conversions that can fail
+- [137](12_generics_and_traits/137_default.rs) Default values
+- [138](12_generics_and_traits/138_operator_overloading.rs) Operators are traits
+- [139](12_generics_and_traits/139_ordering.rs) Making types comparable
+- [140](12_generics_and_traits/140_supertraits.rs) Supertraits
+- [141](12_generics_and_traits/141_newtype.rs) The orphan rule and the newtype pattern
+- [142](12_generics_and_traits/142_const_generics.rs) Const generics
+- [143](12_generics_and_traits/143_blanket_impls.rs) Implementing a trait for every type that fits
 
-**Quiz 12:** [26 challenges](quizzes/tests/12_generics_and_traits.rs) ([answers](quizzes/solutions/12_generics_and_traits.rs))
+**Quiz 12:** [26 challenges](12_generics_and_traits/quiz.rs) ([answers](12_generics_and_traits/quiz_answers.rs))
 
 ### Lifetimes
 
-- [144](src/bin/144_why_lifetimes.rs) Why lifetimes exist
-- [145](src/bin/145_lifetime_annotations.rs) Lifetime annotations
-- [146](src/bin/146_lifetime_elision.rs) When you can leave lifetimes out
-- [147](src/bin/147_lifetimes_in_structs.rs) Structs that hold references
-- [148](src/bin/148_static_lifetime.rs) The 'static lifetime
-- [149](src/bin/149_lifetimes_and_generics.rs) Several lifetimes, and lifetimes with generics
+- [144](13_lifetimes/144_why_lifetimes.rs) Why lifetimes exist
+- [145](13_lifetimes/145_lifetime_annotations.rs) Lifetime annotations
+- [146](13_lifetimes/146_lifetime_elision.rs) When you can leave lifetimes out
+- [147](13_lifetimes/147_lifetimes_in_structs.rs) Structs that hold references
+- [148](13_lifetimes/148_static_lifetime.rs) The 'static lifetime
+- [149](13_lifetimes/149_lifetimes_and_generics.rs) Several lifetimes, and lifetimes with generics
 
-**Quiz 13:** [12 challenges](quizzes/tests/13_lifetimes.rs) ([answers](quizzes/solutions/13_lifetimes.rs))
+**Quiz 13:** [12 challenges](13_lifetimes/quiz.rs) ([answers](13_lifetimes/quiz_answers.rs))
 
 ### Closures
 
-- [150](src/bin/150_closures.rs) Closures
-- [151](src/bin/151_closure_capture.rs) How closures capture variables
-- [152](src/bin/152_move_closures.rs) move closures
-- [153](src/bin/153_fn_trait.rs) Taking a closure as a parameter: Fn
-- [154](src/bin/154_fn_mut.rs) FnMut: closures that change something
-- [155](src/bin/155_fn_once.rs) FnOnce: closures that can run only once
-- [156](src/bin/156_returning_closures.rs) Returning and storing closures
+- [150](14_closures/150_closures.rs) Closures
+- [151](14_closures/151_closure_capture.rs) How closures capture variables
+- [152](14_closures/152_move_closures.rs) move closures
+- [153](14_closures/153_fn_trait.rs) Taking a closure as a parameter: Fn
+- [154](14_closures/154_fn_mut.rs) FnMut: closures that change something
+- [155](14_closures/155_fn_once.rs) FnOnce: closures that can run only once
+- [156](14_closures/156_returning_closures.rs) Returning and storing closures
 
-**Quiz 14:** [16 challenges](quizzes/tests/14_closures.rs) ([answers](quizzes/solutions/14_closures.rs))
+**Quiz 14:** [16 challenges](14_closures/quiz.rs) ([answers](14_closures/quiz_answers.rs))
 
 ### Iterators
 
-- [157](src/bin/157_iterator_next.rs) Iterators and next
-- [158](src/bin/158_iter_kinds.rs) iter, iter\_mut and into\_iter
-- [159](src/bin/159_lazy_iterators.rs) Iterators are lazy
-- [160](src/bin/160_map.rs) map
-- [161](src/bin/161_filter.rs) filter and filter\_map
-- [162](src/bin/162_take_and_skip.rs) take, skip and endless iterators
-- [163](src/bin/163_collect.rs) collect
-- [164](src/bin/164_consuming_iterators.rs) Reducing to one value
-- [165](src/bin/165_fold.rs) fold
-- [166](src/bin/166_zip_and_chain.rs) zip, chain and enumerate
-- [167](src/bin/167_flat_map.rs) flatten and flat\_map
-- [168](src/bin/168_windows_and_chunks.rs) Working on groups of neighbours
-- [169](src/bin/169_custom_iterator.rs) Writing your own iterator
+- [157](15_iterators/157_iterator_next.rs) Iterators and next
+- [158](15_iterators/158_iter_kinds.rs) iter, iter\_mut and into\_iter
+- [159](15_iterators/159_lazy_iterators.rs) Iterators are lazy
+- [160](15_iterators/160_map.rs) map
+- [161](15_iterators/161_filter.rs) filter and filter\_map
+- [162](15_iterators/162_take_and_skip.rs) take, skip and endless iterators
+- [163](15_iterators/163_collect.rs) collect
+- [164](15_iterators/164_consuming_iterators.rs) Reducing to one value
+- [165](15_iterators/165_fold.rs) fold
+- [166](15_iterators/166_zip_and_chain.rs) zip, chain and enumerate
+- [167](15_iterators/167_flat_map.rs) flatten and flat\_map
+- [168](15_iterators/168_windows_and_chunks.rs) Working on groups of neighbours
+- [169](15_iterators/169_custom_iterator.rs) Writing your own iterator
 
-**Quiz 15:** [35 challenges](quizzes/tests/15_iterators.rs) ([answers](quizzes/solutions/15_iterators.rs))
+**Quiz 15:** [35 challenges](15_iterators/quiz.rs) ([answers](15_iterators/quiz_answers.rs))
 
 ### Smart pointers
 
-- [170](src/bin/170_box.rs) Box: a value on the heap
-- [171](src/bin/171_recursive_types.rs) Types that contain themselves
-- [172](src/bin/172_deref.rs) Deref: acting like a reference
-- [173](src/bin/173_drop.rs) Drop: code that runs on cleanup
-- [174](src/bin/174_rc.rs) Rc: several owners
-- [175](src/bin/175_cell.rs) Cell: changing through a shared reference
-- [176](src/bin/176_refcell.rs) RefCell: borrow rules checked at run time
-- [177](src/bin/177_rc_refcell.rs) Rc\<RefCell\<T\>\>: shared and changeable
-- [178](src/bin/178_weak.rs) Weak: references that do not own
-- [179](src/bin/179_cow.rs) Cow: borrow if possible, copy if needed
+- [170](16_smart_pointers/170_box.rs) Box: a value on the heap
+- [171](16_smart_pointers/171_recursive_types.rs) Types that contain themselves
+- [172](16_smart_pointers/172_deref.rs) Deref: acting like a reference
+- [173](16_smart_pointers/173_drop.rs) Drop: code that runs on cleanup
+- [174](16_smart_pointers/174_rc.rs) Rc: several owners
+- [175](16_smart_pointers/175_cell.rs) Cell: changing through a shared reference
+- [176](16_smart_pointers/176_refcell.rs) RefCell: borrow rules checked at run time
+- [177](16_smart_pointers/177_rc_refcell.rs) Rc\<RefCell\<T\>\>: shared and changeable
+- [178](16_smart_pointers/178_weak.rs) Weak: references that do not own
+- [179](16_smart_pointers/179_cow.rs) Cow: borrow if possible, copy if needed
 
-**Quiz 16:** [14 challenges](quizzes/tests/16_smart_pointers.rs) ([answers](quizzes/solutions/16_smart_pointers.rs))
+**Quiz 16:** [14 challenges](16_smart_pointers/quiz.rs) ([answers](16_smart_pointers/quiz_answers.rs))
 
 ### Testing
 
-- [180](src/bin/180_tests.rs) Writing a test
-- [181](src/bin/181_assertions.rs) Kinds of assertion
-- [182](src/bin/182_should_panic.rs) Testing for panics, and ignoring tests
-- [183](src/bin/183_tests_with_result.rs) Tests that return a Result
+- [180](17_testing/180_tests.rs) Writing a test
+- [181](17_testing/181_assertions.rs) Kinds of assertion
+- [182](17_testing/182_should_panic.rs) Testing for panics, and ignoring tests
+- [183](17_testing/183_tests_with_result.rs) Tests that return a Result
 
-**Quiz 17:** [8 challenges](quizzes/tests/17_testing.rs) ([answers](quizzes/solutions/17_testing.rs))
+**Quiz 17:** [8 challenges](17_testing/quiz.rs) ([answers](17_testing/quiz_answers.rs))
 
 ### Concurrency
 
-- [184](src/bin/184_threads.rs) Starting a thread
-- [185](src/bin/185_thread_results.rs) Getting a result from a thread
-- [186](src/bin/186_move_into_threads.rs) Giving data to a thread
-- [187](src/bin/187_scoped_threads.rs) Scoped threads can borrow
-- [188](src/bin/188_channels.rs) Channels: sending messages between threads
-- [189](src/bin/189_mutex.rs) Mutex: one thread at a time
-- [190](src/bin/190_arc.rs) Arc: shared ownership across threads
-- [191](src/bin/191_rwlock.rs) RwLock: many readers or one writer
-- [192](src/bin/192_atomics.rs) Atomics: numbers without a lock
-- [193](src/bin/193_send_and_sync.rs) Send and Sync
+- [184](18_concurrency/184_threads.rs) Starting a thread
+- [185](18_concurrency/185_thread_results.rs) Getting a result from a thread
+- [186](18_concurrency/186_move_into_threads.rs) Giving data to a thread
+- [187](18_concurrency/187_scoped_threads.rs) Scoped threads can borrow
+- [188](18_concurrency/188_channels.rs) Channels: sending messages between threads
+- [189](18_concurrency/189_mutex.rs) Mutex: one thread at a time
+- [190](18_concurrency/190_arc.rs) Arc: shared ownership across threads
+- [191](18_concurrency/191_rwlock.rs) RwLock: many readers or one writer
+- [192](18_concurrency/192_atomics.rs) Atomics: numbers without a lock
+- [193](18_concurrency/193_send_and_sync.rs) Send and Sync
 
-**Quiz 18:** [14 challenges](quizzes/tests/18_concurrency.rs) ([answers](quizzes/solutions/18_concurrency.rs))
+**Quiz 18:** [14 challenges](18_concurrency/quiz.rs) ([answers](18_concurrency/quiz_answers.rs))
 
 ### Async
 
-- [194](src/bin/194_async_is_lazy.rs) async functions do nothing by themselves
-- [195](src/bin/195_polling.rs) Driving a future by hand
-- [196](src/bin/196_await_and_executor.rs) await, and a small executor
-- [197](src/bin/197_custom_future.rs) Writing your own future
+- [194](19_async/194_async_is_lazy.rs) async functions do nothing by themselves
+- [195](19_async/195_polling.rs) Driving a future by hand
+- [196](19_async/196_await_and_executor.rs) await, and a small executor
+- [197](19_async/197_custom_future.rs) Writing your own future
 
-**Quiz 19:** [6 challenges](quizzes/tests/19_async.rs) ([answers](quizzes/solutions/19_async.rs))
+**Quiz 19:** [6 challenges](19_async/quiz.rs) ([answers](19_async/quiz_answers.rs))
 
 ### Macros
 
-- [198](src/bin/198_macro_rules.rs) Writing a macro
-- [199](src/bin/199_macro_arguments.rs) Macro arguments
-- [200](src/bin/200_macro_repetition.rs) Repetition in macros
-- [201](src/bin/201_macro_arms.rs) Macros with several patterns
-- [202](src/bin/202_recursive_macros.rs) Recursive macros
+- [198](20_macros/198_macro_rules.rs) Writing a macro
+- [199](20_macros/199_macro_arguments.rs) Macro arguments
+- [200](20_macros/200_macro_repetition.rs) Repetition in macros
+- [201](20_macros/201_macro_arms.rs) Macros with several patterns
+- [202](20_macros/202_recursive_macros.rs) Recursive macros
 
-**Quiz 20:** [10 challenges](quizzes/tests/20_macros.rs) ([answers](quizzes/solutions/20_macros.rs))
+**Quiz 20:** [10 challenges](20_macros/quiz.rs) ([answers](20_macros/quiz_answers.rs))
 
 ### Unsafe Rust
 
-- [203](src/bin/203_raw_pointers.rs) unsafe and raw pointers
-- [204](src/bin/204_unsafe_functions.rs) unsafe functions
-- [205](src/bin/205_safe_wrappers.rs) Safe functions around unsafe code
-- [206](src/bin/206_extern_c.rs) Calling C functions
-- [207](src/bin/207_static_mut.rs) static mut, and what to use instead
+- [203](21_unsafe/203_raw_pointers.rs) unsafe and raw pointers
+- [204](21_unsafe/204_unsafe_functions.rs) unsafe functions
+- [205](21_unsafe/205_safe_wrappers.rs) Safe functions around unsafe code
+- [206](21_unsafe/206_extern_c.rs) Calling C functions
+- [207](21_unsafe/207_static_mut.rs) static mut, and what to use instead
 
-**Quiz 21:** [8 challenges](quizzes/tests/21_unsafe.rs) ([answers](quizzes/solutions/21_unsafe.rs))
+**Quiz 21:** [8 challenges](21_unsafe/quiz.rs) ([answers](21_unsafe/quiz_answers.rs))
 
 ### Programs
 
-- [208](src/bin/208_arguments.rs) Command-line arguments
-- [209](src/bin/209_stdin.rs) Reading input
-- [210](src/bin/210_files.rs) Reading and writing files
-- [211](src/bin/211_exit_codes.rs) Exit codes
-- [212](src/bin/212_calculator.rs) Putting it together: a calculator
+- [208](22_programs/208_arguments.rs) Command-line arguments
+- [209](22_programs/209_stdin.rs) Reading input
+- [210](22_programs/210_files.rs) Reading and writing files
+- [211](22_programs/211_exit_codes.rs) Exit codes
+- [212](22_programs/212_calculator.rs) Putting it together: a calculator
 
-**Quiz 22:** [5 challenges](quizzes/tests/22_programs.rs) ([answers](quizzes/solutions/22_programs.rs))
+**Quiz 22:** [5 challenges](22_programs/quiz.rs) ([answers](22_programs/quiz_answers.rs))
