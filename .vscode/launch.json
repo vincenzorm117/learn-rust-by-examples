@@ -39,7 +39,7 @@
             "cwd": "${workspaceFolder}"
         },
         {
-            // Runs every challenge in the open quiz, or only the ones whose
+            // Open a quiz.rs. Runs every challenge in it, or only the ones whose
             // name contains the filter you type (for example c03_).
             "name": "Quiz: current file",
             "type": "lldb",
@@ -48,8 +48,7 @@
                 "args": [
                     "test",
                     "--no-run",
-                    "--package=quizzes",
-                    "--test=${fileBasenameNoExtension}"
+                    "--test=${fileDirnameBasename}"
                 ],
                 "filter": { "kind": "test" }
             },

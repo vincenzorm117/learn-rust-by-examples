@@ -3,9 +3,780 @@ name = "learn-rust-by-examples"
 version = "0.1.0"
 edition = "2024"
 publish = false
+autobins = false
+autotests = false
 
-# The quizzes are a separate package, so that unsolved challenges never make
-# the lessons fail. `./quiz 5` runs them.
-[workspace]
-members = ["quizzes"]
-default-members = ["."]
+# Each section is a folder holding its lessons, its quiz (quiz.rs) and worked
+# answers (quiz_answers.rs). Lessons are listed here because they are not in
+# src/bin, so Cargo cannot find them on its own. To add a lesson, add a [[bin]].
+#
+# Quizzes have `test = false`, so a plain `cargo test` runs only the lessons'
+# own tests and unsolved challenges never make it fail. `./quiz 5` runs one.
+
+# 01_printing
+[[bin]]
+name = "001_hello_world"
+path = "01_printing/001_hello_world.rs"
+[[bin]]
+name = "002_comments"
+path = "01_printing/002_comments.rs"
+[[bin]]
+name = "003_print_placeholders"
+path = "01_printing/003_print_placeholders.rs"
+[[bin]]
+name = "004_inline_names"
+path = "01_printing/004_inline_names.rs"
+[[bin]]
+name = "005_debug_printing"
+path = "01_printing/005_debug_printing.rs"
+[[bin]]
+name = "006_width_and_alignment"
+path = "01_printing/006_width_and_alignment.rs"
+[[bin]]
+name = "007_precision"
+path = "01_printing/007_precision.rs"
+[[bin]]
+name = "008_print_to_stderr"
+path = "01_printing/008_print_to_stderr.rs"
+[[test]]
+name = "01_printing"
+path = "01_printing/quiz.rs"
+test = false
+
+# 02_variables
+[[bin]]
+name = "009_let"
+path = "02_variables/009_let.rs"
+[[bin]]
+name = "010_immutable_by_default"
+path = "02_variables/010_immutable_by_default.rs"
+[[bin]]
+name = "011_mut"
+path = "02_variables/011_mut.rs"
+[[bin]]
+name = "012_shadowing"
+path = "02_variables/012_shadowing.rs"
+[[bin]]
+name = "013_type_annotations"
+path = "02_variables/013_type_annotations.rs"
+[[bin]]
+name = "014_const"
+path = "02_variables/014_const.rs"
+[[bin]]
+name = "015_static"
+path = "02_variables/015_static.rs"
+[[bin]]
+name = "016_unused_variables"
+path = "02_variables/016_unused_variables.rs"
+[[test]]
+name = "02_variables"
+path = "02_variables/quiz.rs"
+test = false
+
+# 03_basic_types
+[[bin]]
+name = "017_integer_types"
+path = "03_basic_types/017_integer_types.rs"
+[[bin]]
+name = "018_integer_literals"
+path = "03_basic_types/018_integer_literals.rs"
+[[bin]]
+name = "019_integer_division"
+path = "03_basic_types/019_integer_division.rs"
+[[bin]]
+name = "020_floats"
+path = "03_basic_types/020_floats.rs"
+[[bin]]
+name = "021_bool"
+path = "03_basic_types/021_bool.rs"
+[[bin]]
+name = "022_char"
+path = "03_basic_types/022_char.rs"
+[[bin]]
+name = "023_as_casts"
+path = "03_basic_types/023_as_casts.rs"
+[[bin]]
+name = "024_overflow"
+path = "03_basic_types/024_overflow.rs"
+[[bin]]
+name = "025_checked_math"
+path = "03_basic_types/025_checked_math.rs"
+[[bin]]
+name = "026_wrapping_and_saturating"
+path = "03_basic_types/026_wrapping_and_saturating.rs"
+[[bin]]
+name = "027_bit_operations"
+path = "03_basic_types/027_bit_operations.rs"
+[[bin]]
+name = "028_tuples"
+path = "03_basic_types/028_tuples.rs"
+[[bin]]
+name = "029_unit"
+path = "03_basic_types/029_unit.rs"
+[[test]]
+name = "03_basic_types"
+path = "03_basic_types/quiz.rs"
+test = false
+
+# 04_functions_and_flow
+[[bin]]
+name = "030_functions"
+path = "04_functions_and_flow/030_functions.rs"
+[[bin]]
+name = "031_parameters"
+path = "04_functions_and_flow/031_parameters.rs"
+[[bin]]
+name = "032_return_values"
+path = "04_functions_and_flow/032_return_values.rs"
+[[bin]]
+name = "033_block_expressions"
+path = "04_functions_and_flow/033_block_expressions.rs"
+[[bin]]
+name = "034_if_else"
+path = "04_functions_and_flow/034_if_else.rs"
+[[bin]]
+name = "035_if_is_an_expression"
+path = "04_functions_and_flow/035_if_is_an_expression.rs"
+[[bin]]
+name = "036_loop"
+path = "04_functions_and_flow/036_loop.rs"
+[[bin]]
+name = "037_break_with_value"
+path = "04_functions_and_flow/037_break_with_value.rs"
+[[bin]]
+name = "038_while"
+path = "04_functions_and_flow/038_while.rs"
+[[bin]]
+name = "039_for_and_ranges"
+path = "04_functions_and_flow/039_for_and_ranges.rs"
+[[bin]]
+name = "040_inclusive_ranges"
+path = "04_functions_and_flow/040_inclusive_ranges.rs"
+[[bin]]
+name = "041_rev_and_step_by"
+path = "04_functions_and_flow/041_rev_and_step_by.rs"
+[[bin]]
+name = "042_continue"
+path = "04_functions_and_flow/042_continue.rs"
+[[bin]]
+name = "043_loop_labels"
+path = "04_functions_and_flow/043_loop_labels.rs"
+[[bin]]
+name = "044_never_type"
+path = "04_functions_and_flow/044_never_type.rs"
+[[test]]
+name = "04_functions_and_flow"
+path = "04_functions_and_flow/quiz.rs"
+test = false
+
+# 05_ownership
+[[bin]]
+name = "045_scope_and_drop"
+path = "05_ownership/045_scope_and_drop.rs"
+[[bin]]
+name = "046_string_on_the_heap"
+path = "05_ownership/046_string_on_the_heap.rs"
+[[bin]]
+name = "047_move"
+path = "05_ownership/047_move.rs"
+[[bin]]
+name = "048_clone"
+path = "05_ownership/048_clone.rs"
+[[bin]]
+name = "049_copy_types"
+path = "05_ownership/049_copy_types.rs"
+[[bin]]
+name = "050_move_into_function"
+path = "05_ownership/050_move_into_function.rs"
+[[bin]]
+name = "051_borrowing"
+path = "05_ownership/051_borrowing.rs"
+[[bin]]
+name = "052_references_are_read_only"
+path = "05_ownership/052_references_are_read_only.rs"
+[[bin]]
+name = "053_mutable_references"
+path = "05_ownership/053_mutable_references.rs"
+[[bin]]
+name = "054_dereferencing"
+path = "05_ownership/054_dereferencing.rs"
+[[bin]]
+name = "055_one_mutable_borrow"
+path = "05_ownership/055_one_mutable_borrow.rs"
+[[bin]]
+name = "056_shared_or_mutable"
+path = "05_ownership/056_shared_or_mutable.rs"
+[[bin]]
+name = "057_when_borrows_end"
+path = "05_ownership/057_when_borrows_end.rs"
+[[bin]]
+name = "058_no_dangling"
+path = "05_ownership/058_no_dangling.rs"
+[[bin]]
+name = "059_mem_take_and_replace"
+path = "05_ownership/059_mem_take_and_replace.rs"
+[[test]]
+name = "05_ownership"
+path = "05_ownership/quiz.rs"
+test = false
+
+# 06_arrays_slices_strings
+[[bin]]
+name = "060_arrays"
+path = "06_arrays_slices_strings/060_arrays.rs"
+[[bin]]
+name = "061_bounds_checks"
+path = "06_arrays_slices_strings/061_bounds_checks.rs"
+[[bin]]
+name = "062_iterating_arrays"
+path = "06_arrays_slices_strings/062_iterating_arrays.rs"
+[[bin]]
+name = "063_slices"
+path = "06_arrays_slices_strings/063_slices.rs"
+[[bin]]
+name = "064_mutable_slices"
+path = "06_arrays_slices_strings/064_mutable_slices.rs"
+[[bin]]
+name = "065_str_and_string"
+path = "06_arrays_slices_strings/065_str_and_string.rs"
+[[bin]]
+name = "066_str_parameters"
+path = "06_arrays_slices_strings/066_str_parameters.rs"
+[[bin]]
+name = "067_building_strings"
+path = "06_arrays_slices_strings/067_building_strings.rs"
+[[bin]]
+name = "068_utf8"
+path = "06_arrays_slices_strings/068_utf8.rs"
+[[bin]]
+name = "069_chars_and_bytes"
+path = "06_arrays_slices_strings/069_chars_and_bytes.rs"
+[[bin]]
+name = "070_searching_strings"
+path = "06_arrays_slices_strings/070_searching_strings.rs"
+[[bin]]
+name = "071_parsing"
+path = "06_arrays_slices_strings/071_parsing.rs"
+[[bin]]
+name = "072_string_literals"
+path = "06_arrays_slices_strings/072_string_literals.rs"
+[[test]]
+name = "06_arrays_slices_strings"
+path = "06_arrays_slices_strings/quiz.rs"
+test = false
+
+# 07_structs
+[[bin]]
+name = "073_structs"
+path = "07_structs/073_structs.rs"
+[[bin]]
+name = "074_struct_mutation"
+path = "07_structs/074_struct_mutation.rs"
+[[bin]]
+name = "075_struct_shorthand"
+path = "07_structs/075_struct_shorthand.rs"
+[[bin]]
+name = "076_tuple_and_unit_structs"
+path = "07_structs/076_tuple_and_unit_structs.rs"
+[[bin]]
+name = "077_methods"
+path = "07_structs/077_methods.rs"
+[[bin]]
+name = "078_self_kinds"
+path = "07_structs/078_self_kinds.rs"
+[[bin]]
+name = "079_associated_functions"
+path = "07_structs/079_associated_functions.rs"
+[[bin]]
+name = "080_derive_debug"
+path = "07_structs/080_derive_debug.rs"
+[[bin]]
+name = "081_derive_more"
+path = "07_structs/081_derive_more.rs"
+[[test]]
+name = "07_structs"
+path = "07_structs/quiz.rs"
+test = false
+
+# 08_enums_and_patterns
+[[bin]]
+name = "082_enums"
+path = "08_enums_and_patterns/082_enums.rs"
+[[bin]]
+name = "083_enums_with_data"
+path = "08_enums_and_patterns/083_enums_with_data.rs"
+[[bin]]
+name = "084_match"
+path = "08_enums_and_patterns/084_match.rs"
+[[bin]]
+name = "085_exhaustive_match"
+path = "08_enums_and_patterns/085_exhaustive_match.rs"
+[[bin]]
+name = "086_or_and_range_patterns"
+path = "08_enums_and_patterns/086_or_and_range_patterns.rs"
+[[bin]]
+name = "087_option"
+path = "08_enums_and_patterns/087_option.rs"
+[[bin]]
+name = "088_option_methods"
+path = "08_enums_and_patterns/088_option_methods.rs"
+[[bin]]
+name = "089_if_let"
+path = "08_enums_and_patterns/089_if_let.rs"
+[[bin]]
+name = "090_while_let"
+path = "08_enums_and_patterns/090_while_let.rs"
+[[bin]]
+name = "091_let_else"
+path = "08_enums_and_patterns/091_let_else.rs"
+[[bin]]
+name = "092_match_guards"
+path = "08_enums_and_patterns/092_match_guards.rs"
+[[bin]]
+name = "093_at_bindings"
+path = "08_enums_and_patterns/093_at_bindings.rs"
+[[bin]]
+name = "094_destructuring"
+path = "08_enums_and_patterns/094_destructuring.rs"
+[[bin]]
+name = "095_partial_moves"
+path = "08_enums_and_patterns/095_partial_moves.rs"
+[[bin]]
+name = "096_enum_methods"
+path = "08_enums_and_patterns/096_enum_methods.rs"
+[[test]]
+name = "08_enums_and_patterns"
+path = "08_enums_and_patterns/quiz.rs"
+test = false
+
+# 09_collections
+[[bin]]
+name = "097_vec"
+path = "09_collections/097_vec.rs"
+[[bin]]
+name = "098_vec_access"
+path = "09_collections/098_vec_access.rs"
+[[bin]]
+name = "099_iterating_vec"
+path = "09_collections/099_iterating_vec.rs"
+[[bin]]
+name = "100_sorting"
+path = "09_collections/100_sorting.rs"
+[[bin]]
+name = "101_vec_bulk_edits"
+path = "09_collections/101_vec_bulk_edits.rs"
+[[bin]]
+name = "102_vecdeque"
+path = "09_collections/102_vecdeque.rs"
+[[bin]]
+name = "103_hashmap"
+path = "09_collections/103_hashmap.rs"
+[[bin]]
+name = "104_entry_api"
+path = "09_collections/104_entry_api.rs"
+[[bin]]
+name = "105_hashset"
+path = "09_collections/105_hashset.rs"
+[[bin]]
+name = "106_btreemap"
+path = "09_collections/106_btreemap.rs"
+[[bin]]
+name = "107_binary_heap"
+path = "09_collections/107_binary_heap.rs"
+[[test]]
+name = "09_collections"
+path = "09_collections/quiz.rs"
+test = false
+
+# 10_errors
+[[bin]]
+name = "108_panic"
+path = "10_errors/108_panic.rs"
+[[bin]]
+name = "109_result"
+path = "10_errors/109_result.rs"
+[[bin]]
+name = "110_unwrap_and_expect"
+path = "10_errors/110_unwrap_and_expect.rs"
+[[bin]]
+name = "111_question_mark"
+path = "10_errors/111_question_mark.rs"
+[[bin]]
+name = "112_main_returns_result"
+path = "10_errors/112_main_returns_result.rs"
+[[bin]]
+name = "113_question_mark_on_option"
+path = "10_errors/113_question_mark_on_option.rs"
+[[bin]]
+name = "114_converting_errors"
+path = "10_errors/114_converting_errors.rs"
+[[bin]]
+name = "115_error_enums"
+path = "10_errors/115_error_enums.rs"
+[[bin]]
+name = "116_from_for_errors"
+path = "10_errors/116_from_for_errors.rs"
+[[bin]]
+name = "117_box_dyn_error"
+path = "10_errors/117_box_dyn_error.rs"
+[[bin]]
+name = "118_collecting_results"
+path = "10_errors/118_collecting_results.rs"
+[[test]]
+name = "10_errors"
+path = "10_errors/quiz.rs"
+test = false
+
+# 11_modules
+[[bin]]
+name = "119_modules"
+path = "11_modules/119_modules.rs"
+[[bin]]
+name = "120_use"
+path = "11_modules/120_use.rs"
+[[bin]]
+name = "121_private_fields"
+path = "11_modules/121_private_fields.rs"
+[[bin]]
+name = "122_module_files"
+path = "11_modules/122_module_files/main.rs"
+[[bin]]
+name = "123_nested_modules"
+path = "11_modules/123_nested_modules/main.rs"
+[[test]]
+name = "11_modules"
+path = "11_modules/quiz.rs"
+test = false
+
+# 12_generics_and_traits
+[[bin]]
+name = "124_generic_functions"
+path = "12_generics_and_traits/124_generic_functions.rs"
+[[bin]]
+name = "125_generic_types"
+path = "12_generics_and_traits/125_generic_types.rs"
+[[bin]]
+name = "126_traits"
+path = "12_generics_and_traits/126_traits.rs"
+[[bin]]
+name = "127_trait_bounds"
+path = "12_generics_and_traits/127_trait_bounds.rs"
+[[bin]]
+name = "128_where_clauses"
+path = "12_generics_and_traits/128_where_clauses.rs"
+[[bin]]
+name = "129_default_methods"
+path = "12_generics_and_traits/129_default_methods.rs"
+[[bin]]
+name = "130_impl_trait"
+path = "12_generics_and_traits/130_impl_trait.rs"
+[[bin]]
+name = "131_dyn_trait"
+path = "12_generics_and_traits/131_dyn_trait.rs"
+[[bin]]
+name = "132_associated_types"
+path = "12_generics_and_traits/132_associated_types.rs"
+[[bin]]
+name = "133_associated_consts"
+path = "12_generics_and_traits/133_associated_consts.rs"
+[[bin]]
+name = "134_display"
+path = "12_generics_and_traits/134_display.rs"
+[[bin]]
+name = "135_from_and_into"
+path = "12_generics_and_traits/135_from_and_into.rs"
+[[bin]]
+name = "136_try_from"
+path = "12_generics_and_traits/136_try_from.rs"
+[[bin]]
+name = "137_default"
+path = "12_generics_and_traits/137_default.rs"
+[[bin]]
+name = "138_operator_overloading"
+path = "12_generics_and_traits/138_operator_overloading.rs"
+[[bin]]
+name = "139_ordering"
+path = "12_generics_and_traits/139_ordering.rs"
+[[bin]]
+name = "140_supertraits"
+path = "12_generics_and_traits/140_supertraits.rs"
+[[bin]]
+name = "141_newtype"
+path = "12_generics_and_traits/141_newtype.rs"
+[[bin]]
+name = "142_const_generics"
+path = "12_generics_and_traits/142_const_generics.rs"
+[[bin]]
+name = "143_blanket_impls"
+path = "12_generics_and_traits/143_blanket_impls.rs"
+[[test]]
+name = "12_generics_and_traits"
+path = "12_generics_and_traits/quiz.rs"
+test = false
+
+# 13_lifetimes
+[[bin]]
+name = "144_why_lifetimes"
+path = "13_lifetimes/144_why_lifetimes.rs"
+[[bin]]
+name = "145_lifetime_annotations"
+path = "13_lifetimes/145_lifetime_annotations.rs"
+[[bin]]
+name = "146_lifetime_elision"
+path = "13_lifetimes/146_lifetime_elision.rs"
+[[bin]]
+name = "147_lifetimes_in_structs"
+path = "13_lifetimes/147_lifetimes_in_structs.rs"
+[[bin]]
+name = "148_static_lifetime"
+path = "13_lifetimes/148_static_lifetime.rs"
+[[bin]]
+name = "149_lifetimes_and_generics"
+path = "13_lifetimes/149_lifetimes_and_generics.rs"
+[[test]]
+name = "13_lifetimes"
+path = "13_lifetimes/quiz.rs"
+test = false
+
+# 14_closures
+[[bin]]
+name = "150_closures"
+path = "14_closures/150_closures.rs"
+[[bin]]
+name = "151_closure_capture"
+path = "14_closures/151_closure_capture.rs"
+[[bin]]
+name = "152_move_closures"
+path = "14_closures/152_move_closures.rs"
+[[bin]]
+name = "153_fn_trait"
+path = "14_closures/153_fn_trait.rs"
+[[bin]]
+name = "154_fn_mut"
+path = "14_closures/154_fn_mut.rs"
+[[bin]]
+name = "155_fn_once"
+path = "14_closures/155_fn_once.rs"
+[[bin]]
+name = "156_returning_closures"
+path = "14_closures/156_returning_closures.rs"
+[[test]]
+name = "14_closures"
+path = "14_closures/quiz.rs"
+test = false
+
+# 15_iterators
+[[bin]]
+name = "157_iterator_next"
+path = "15_iterators/157_iterator_next.rs"
+[[bin]]
+name = "158_iter_kinds"
+path = "15_iterators/158_iter_kinds.rs"
+[[bin]]
+name = "159_lazy_iterators"
+path = "15_iterators/159_lazy_iterators.rs"
+[[bin]]
+name = "160_map"
+path = "15_iterators/160_map.rs"
+[[bin]]
+name = "161_filter"
+path = "15_iterators/161_filter.rs"
+[[bin]]
+name = "162_take_and_skip"
+path = "15_iterators/162_take_and_skip.rs"
+[[bin]]
+name = "163_collect"
+path = "15_iterators/163_collect.rs"
+[[bin]]
+name = "164_consuming_iterators"
+path = "15_iterators/164_consuming_iterators.rs"
+[[bin]]
+name = "165_fold"
+path = "15_iterators/165_fold.rs"
+[[bin]]
+name = "166_zip_and_chain"
+path = "15_iterators/166_zip_and_chain.rs"
+[[bin]]
+name = "167_flat_map"
+path = "15_iterators/167_flat_map.rs"
+[[bin]]
+name = "168_windows_and_chunks"
+path = "15_iterators/168_windows_and_chunks.rs"
+[[bin]]
+name = "169_custom_iterator"
+path = "15_iterators/169_custom_iterator.rs"
+[[test]]
+name = "15_iterators"
+path = "15_iterators/quiz.rs"
+test = false
+
+# 16_smart_pointers
+[[bin]]
+name = "170_box"
+path = "16_smart_pointers/170_box.rs"
+[[bin]]
+name = "171_recursive_types"
+path = "16_smart_pointers/171_recursive_types.rs"
+[[bin]]
+name = "172_deref"
+path = "16_smart_pointers/172_deref.rs"
+[[bin]]
+name = "173_drop"
+path = "16_smart_pointers/173_drop.rs"
+[[bin]]
+name = "174_rc"
+path = "16_smart_pointers/174_rc.rs"
+[[bin]]
+name = "175_cell"
+path = "16_smart_pointers/175_cell.rs"
+[[bin]]
+name = "176_refcell"
+path = "16_smart_pointers/176_refcell.rs"
+[[bin]]
+name = "177_rc_refcell"
+path = "16_smart_pointers/177_rc_refcell.rs"
+[[bin]]
+name = "178_weak"
+path = "16_smart_pointers/178_weak.rs"
+[[bin]]
+name = "179_cow"
+path = "16_smart_pointers/179_cow.rs"
+[[test]]
+name = "16_smart_pointers"
+path = "16_smart_pointers/quiz.rs"
+test = false
+
+# 17_testing
+[[bin]]
+name = "180_tests"
+path = "17_testing/180_tests.rs"
+[[bin]]
+name = "181_assertions"
+path = "17_testing/181_assertions.rs"
+[[bin]]
+name = "182_should_panic"
+path = "17_testing/182_should_panic.rs"
+[[bin]]
+name = "183_tests_with_result"
+path = "17_testing/183_tests_with_result.rs"
+[[test]]
+name = "17_testing"
+path = "17_testing/quiz.rs"
+test = false
+
+# 18_concurrency
+[[bin]]
+name = "184_threads"
+path = "18_concurrency/184_threads.rs"
+[[bin]]
+name = "185_thread_results"
+path = "18_concurrency/185_thread_results.rs"
+[[bin]]
+name = "186_move_into_threads"
+path = "18_concurrency/186_move_into_threads.rs"
+[[bin]]
+name = "187_scoped_threads"
+path = "18_concurrency/187_scoped_threads.rs"
+[[bin]]
+name = "188_channels"
+path = "18_concurrency/188_channels.rs"
+[[bin]]
+name = "189_mutex"
+path = "18_concurrency/189_mutex.rs"
+[[bin]]
+name = "190_arc"
+path = "18_concurrency/190_arc.rs"
+[[bin]]
+name = "191_rwlock"
+path = "18_concurrency/191_rwlock.rs"
+[[bin]]
+name = "192_atomics"
+path = "18_concurrency/192_atomics.rs"
+[[bin]]
+name = "193_send_and_sync"
+path = "18_concurrency/193_send_and_sync.rs"
+[[test]]
+name = "18_concurrency"
+path = "18_concurrency/quiz.rs"
+test = false
+
+# 19_async
+[[bin]]
+name = "194_async_is_lazy"
+path = "19_async/194_async_is_lazy.rs"
+[[bin]]
+name = "195_polling"
+path = "19_async/195_polling.rs"
+[[bin]]
+name = "196_await_and_executor"
+path = "19_async/196_await_and_executor.rs"
+[[bin]]
+name = "197_custom_future"
+path = "19_async/197_custom_future.rs"
+[[test]]
+name = "19_async"
+path = "19_async/quiz.rs"
+test = false
+
+# 20_macros
+[[bin]]
+name = "198_macro_rules"
+path = "20_macros/198_macro_rules.rs"
+[[bin]]
+name = "199_macro_arguments"
+path = "20_macros/199_macro_arguments.rs"
+[[bin]]
+name = "200_macro_repetition"
+path = "20_macros/200_macro_repetition.rs"
+[[bin]]
+name = "201_macro_arms"
+path = "20_macros/201_macro_arms.rs"
+[[bin]]
+name = "202_recursive_macros"
+path = "20_macros/202_recursive_macros.rs"
+[[test]]
+name = "20_macros"
+path = "20_macros/quiz.rs"
+test = false
+
+# 21_unsafe
+[[bin]]
+name = "203_raw_pointers"
+path = "21_unsafe/203_raw_pointers.rs"
+[[bin]]
+name = "204_unsafe_functions"
+path = "21_unsafe/204_unsafe_functions.rs"
+[[bin]]
+name = "205_safe_wrappers"
+path = "21_unsafe/205_safe_wrappers.rs"
+[[bin]]
+name = "206_extern_c"
+path = "21_unsafe/206_extern_c.rs"
+[[bin]]
+name = "207_static_mut"
+path = "21_unsafe/207_static_mut.rs"
+[[test]]
+name = "21_unsafe"
+path = "21_unsafe/quiz.rs"
+test = false
+
+# 22_programs
+[[bin]]
+name = "208_arguments"
+path = "22_programs/208_arguments.rs"
+[[bin]]
+name = "209_stdin"
+path = "22_programs/209_stdin.rs"
+[[bin]]
+name = "210_files"
+path = "22_programs/210_files.rs"
+[[bin]]
+name = "211_exit_codes"
+path = "22_programs/211_exit_codes.rs"
+[[bin]]
+name = "212_calculator"
+path = "22_programs/212_calculator.rs"
+[[test]]
+name = "22_programs"
+path = "22_programs/quiz.rs"
+test = false

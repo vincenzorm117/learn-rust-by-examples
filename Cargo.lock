@@ -5,7 +5,3 @@ version = 4
 [[package]]
 name = "learn-rust-by-examples"
 version = "0.1.0"
-
-[[package]]
-name = "quizzes"
-version = "0.1.0"
