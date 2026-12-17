@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 496 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 504 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -420,6 +420,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [Sync extras](#sync-extras) (242-246)
 - [Networking](#networking) (247-251)
 - [libSystem](#libsystem) (252-256) *(macOS)*
+- [SQLite](#sqlite) (257-261) *(macOS)*
 
 ### rustc and linking
 
@@ -508,3 +509,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [256](30_macos_libsystem/256_errno.rs) When C functions fail: errno
 
 **Quiz 30:** [8 challenges](30_macos_libsystem/quiz.rs) ([answers](30_macos_libsystem/quiz_answers.rs))
+
+### SQLite
+
+*Needs macOS.*
+
+- [257](31_macos_sqlite/257_open_and_close.rs) SQLite: opening a database
+- [258](31_macos_sqlite/258_exec.rs) Running SQL with sqlite3\_exec
+- [259](31_macos_sqlite/259_prepared_statements.rs) Prepared statements and parameters
+- [260](31_macos_sqlite/260_reading_columns.rs) Reading rows and columns
+- [261](31_macos_sqlite/261_safe_wrapper.rs) A safe Rust interface to SQLite
+
+**Quiz 31:** [8 challenges](31_macos_sqlite/quiz.rs) ([answers](31_macos_sqlite/quiz_answers.rs))

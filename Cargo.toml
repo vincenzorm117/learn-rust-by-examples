@@ -960,3 +960,24 @@ path = "30_macos_libsystem/256_errno.rs"
 name = "30_macos_libsystem"
 path = "30_macos_libsystem/quiz.rs"
 test = false
+
+# 31_macos_sqlite
+[[bin]]
+name = "257_open_and_close"
+path = "31_macos_sqlite/257_open_and_close.rs"
+[[bin]]
+name = "258_exec"
+path = "31_macos_sqlite/258_exec.rs"
+[[bin]]
+name = "259_prepared_statements"
+path = "31_macos_sqlite/259_prepared_statements.rs"
+[[bin]]
+name = "260_reading_columns"
+path = "31_macos_sqlite/260_reading_columns.rs"
+[[bin]]
+name = "261_safe_wrapper"
+path = "31_macos_sqlite/261_safe_wrapper.rs"
+[[test]]
+name = "31_macos_sqlite"
+path = "31_macos_sqlite/quiz.rs"
+test = false
