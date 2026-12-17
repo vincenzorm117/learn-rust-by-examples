@@ -13,9 +13,10 @@ autotests = false
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"], optional = true }
 serde_json = { version = "1.0.157", optional = true }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "time", "net", "sync", "io-util"], optional = true }
 
 [features]
-crates = ["dep:serde", "dep:serde_json"]
+crates = ["dep:serde", "dep:serde_json", "dep:tokio"]
 
 # Each section is a folder holding its lessons, its quiz (quiz.rs) and worked
 # answers (quiz_answers.rs). Lessons are listed here because they are not in
@@ -1059,5 +1060,32 @@ required-features = ["crates"]
 [[test]]
 name = "34_serde_json"
 path = "34_serde_json/quiz.rs"
+test = false
+required-features = ["crates"]
+
+# 35_tokio
+[[bin]]
+name = "277_tokio_main"
+path = "35_tokio/277_tokio_main.rs"
+required-features = ["crates"]
+[[bin]]
+name = "278_tasks"
+path = "35_tokio/278_tasks.rs"
+required-features = ["crates"]
+[[bin]]
+name = "279_select_and_timeouts"
+path = "35_tokio/279_select_and_timeouts.rs"
+required-features = ["crates"]
+[[bin]]
+name = "280_async_channels"
+path = "35_tokio/280_async_channels.rs"
+required-features = ["crates"]
+[[bin]]
+name = "281_async_tcp"
+path = "35_tokio/281_async_tcp.rs"
+required-features = ["crates"]
+[[test]]
+name = "35_tokio"
+path = "35_tokio/quiz.rs"
 test = false
 required-features = ["crates"]

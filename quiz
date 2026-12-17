@@ -35,7 +35,7 @@ flags=$(awk -v name="$name" '
 
 if [ $# -gt 1 ]; then
     challenge=$(two_digits "$2") || exit 2
-    grep -q "^fn c${challenge}_" "$file" || { echo "quiz $quiz has no challenge $challenge" >&2; exit 2; }
+    grep -Eq "^(async )?fn c${challenge}_" "$file" || { echo "quiz $quiz has no challenge $challenge" >&2; exit 2; }
     exec cargo test --quiet $flags --test "$name" -- "c${challenge}_"
 fi
 

@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 528 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 536 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -424,6 +424,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [zlib and CommonCrypto](#zlib-and-commoncrypto) (262-266) *(macOS)*
 - [CoreFoundation and Objective-C](#corefoundation-and-objective-c) (267-271) *(macOS)*
 - [serde and JSON](#serde-and-json) (272-276) *(crates)*
+- [tokio](#tokio) (277-281) *(crates)*
 
 ### rustc and linking
 
@@ -560,3 +561,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [276](34_serde_json/276_json_values.rs) JSON without a type: Value and json!
 
 **Quiz 34:** [8 challenges](34_serde_json/quiz.rs) ([answers](34_serde_json/quiz_answers.rs))
+
+### tokio
+
+*Uses the crate tokio. Follows on from [Async](#async).*
+
+- [277](35_tokio/277_tokio_main.rs) tokio: a real async runtime
+- [278](35_tokio/278_tasks.rs) Tasks: tokio::spawn
+- [279](35_tokio/279_select_and_timeouts.rs) select!, timeouts and intervals
+- [280](35_tokio/280_async_channels.rs) Channels between tasks
+- [281](35_tokio/281_async_tcp.rs) An async TCP server
+
+**Quiz 35:** [8 challenges](35_tokio/quiz.rs) ([answers](35_tokio/quiz_answers.rs))
