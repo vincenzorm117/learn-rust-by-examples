@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 536 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 544 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -425,6 +425,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [CoreFoundation and Objective-C](#corefoundation-and-objective-c) (267-271) *(macOS)*
 - [serde and JSON](#serde-and-json) (272-276) *(crates)*
 - [tokio](#tokio) (277-281) *(crates)*
+- [Popular crates](#popular-crates) (282-287) *(crates)*
 
 ### rustc and linking
 
@@ -573,3 +574,16 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [281](35_tokio/281_async_tcp.rs) An async TCP server
 
 **Quiz 35:** [8 challenges](35_tokio/quiz.rs) ([answers](35_tokio/quiz_answers.rs))
+
+### Popular crates
+
+*Uses the crates rand, regex, rayon and clap.*
+
+- [282](36_utility_crates/282_rand.rs) rand: random numbers
+- [283](36_utility_crates/283_regex.rs) regex: searching text with patterns
+- [284](36_utility_crates/284_regex_captures.rs) regex: taking text apart with captures
+- [285](36_utility_crates/285_rayon.rs) rayon: iterators on every core
+- [286](36_utility_crates/286_clap.rs) clap: command-line arguments, the easy way
+- [287](36_utility_crates/287_clap_subcommands.rs) clap: subcommands
+
+**Quiz 36:** [8 challenges](36_utility_crates/quiz.rs) ([answers](36_utility_crates/quiz_answers.rs))

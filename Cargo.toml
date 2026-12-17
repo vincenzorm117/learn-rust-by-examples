@@ -14,9 +14,13 @@ autotests = false
 serde = { version = "1.0.230", features = ["derive"], optional = true }
 serde_json = { version = "1.0.157", optional = true }
 tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "time", "net", "sync", "io-util"], optional = true }
+rand = { version = "0.10.5", optional = true }
+regex = { version = "1.13.2", optional = true }
+rayon = { version = "1.12.0", optional = true }
+clap = { version = "4.6.10", features = ["derive"], optional = true }
 
 [features]
-crates = ["dep:serde", "dep:serde_json", "dep:tokio"]
+crates = ["dep:serde", "dep:serde_json", "dep:tokio", "dep:rand", "dep:regex", "dep:rayon", "dep:clap"]
 
 # Each section is a folder holding its lessons, its quiz (quiz.rs) and worked
 # answers (quiz_answers.rs). Lessons are listed here because they are not in
@@ -1087,5 +1091,36 @@ required-features = ["crates"]
 [[test]]
 name = "35_tokio"
 path = "35_tokio/quiz.rs"
+test = false
+required-features = ["crates"]
+
+# 36_utility_crates
+[[bin]]
+name = "282_rand"
+path = "36_utility_crates/282_rand.rs"
+required-features = ["crates"]
+[[bin]]
+name = "283_regex"
+path = "36_utility_crates/283_regex.rs"
+required-features = ["crates"]
+[[bin]]
+name = "284_regex_captures"
+path = "36_utility_crates/284_regex_captures.rs"
+required-features = ["crates"]
+[[bin]]
+name = "285_rayon"
+path = "36_utility_crates/285_rayon.rs"
+required-features = ["crates"]
+[[bin]]
+name = "286_clap"
+path = "36_utility_crates/286_clap.rs"
+required-features = ["crates"]
+[[bin]]
+name = "287_clap_subcommands"
+path = "36_utility_crates/287_clap_subcommands.rs"
+required-features = ["crates"]
+[[test]]
+name = "36_utility_crates"
+path = "36_utility_crates/quiz.rs"
 test = false
 required-features = ["crates"]
