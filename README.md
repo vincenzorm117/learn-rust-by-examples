@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 512 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 520 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -422,6 +422,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [libSystem](#libsystem) (252-256) *(macOS)*
 - [SQLite](#sqlite) (257-261) *(macOS)*
 - [zlib and CommonCrypto](#zlib-and-commoncrypto) (262-266) *(macOS)*
+- [CoreFoundation and Objective-C](#corefoundation-and-objective-c) (267-271) *(macOS)*
 
 ### rustc and linking
 
@@ -534,3 +535,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [266](32_macos_zlib_and_crypto/266_random_bytes.rs) Secure random numbers
 
 **Quiz 32:** [8 challenges](32_macos_zlib_and_crypto/quiz.rs) ([answers](32_macos_zlib_and_crypto/quiz_answers.rs))
+
+### CoreFoundation and Objective-C
+
+*Needs macOS.*
+
+- [267](33_macos_corefoundation_objc/267_cfstring.rs) CoreFoundation: CFString
+- [268](33_macos_corefoundation_objc/268_cf_ownership.rs) Reference counting with Drop and Clone
+- [269](33_macos_corefoundation_objc/269_cf_collections.rs) CFArray, CFDictionary and CFNumber
+- [270](33_macos_corefoundation_objc/270_objc_runtime.rs) Calling Objective-C
+- [271](33_macos_corefoundation_objc/271_foundation.rs) Foundation: asking macOS about itself
+
+**Quiz 33:** [8 challenges](33_macos_corefoundation_objc/quiz.rs) ([answers](33_macos_corefoundation_objc/quiz_answers.rs))

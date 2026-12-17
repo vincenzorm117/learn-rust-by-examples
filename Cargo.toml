@@ -1002,3 +1002,24 @@ path = "32_macos_zlib_and_crypto/266_random_bytes.rs"
 name = "32_macos_zlib_and_crypto"
 path = "32_macos_zlib_and_crypto/quiz.rs"
 test = false
+
+# 33_macos_corefoundation_objc
+[[bin]]
+name = "267_cfstring"
+path = "33_macos_corefoundation_objc/267_cfstring.rs"
+[[bin]]
+name = "268_cf_ownership"
+path = "33_macos_corefoundation_objc/268_cf_ownership.rs"
+[[bin]]
+name = "269_cf_collections"
+path = "33_macos_corefoundation_objc/269_cf_collections.rs"
+[[bin]]
+name = "270_objc_runtime"
+path = "33_macos_corefoundation_objc/270_objc_runtime.rs"
+[[bin]]
+name = "271_foundation"
+path = "33_macos_corefoundation_objc/271_foundation.rs"
+[[test]]
+name = "33_macos_corefoundation_objc"
+path = "33_macos_corefoundation_objc/quiz.rs"
+test = false
