@@ -3,3 +3,9 @@ name = "learn-rust-by-examples"
 version = "0.1.0"
 edition = "2024"
 publish = false
+
+# The quizzes are a separate package, so that unsolved challenges never make
+# the lessons fail. `./quiz 5` runs them.
+[workspace]
+members = ["quizzes"]
+default-members = ["."]

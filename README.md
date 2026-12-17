@@ -1,6 +1,6 @@
 # Learn Rust by examples
 
-212 tiny Rust programs, in order. Each one teaches a single new thing, and builds only on the ones before it. They are written for people who can already program but are new to Rust, and they use nothing beyond the standard library.
+212 tiny Rust programs, in order. Each one teaches a single new thing, and builds only on the ones before it. After each section, a quiz of small coding challenges lets you test yourself. They are written for people who can already program but are new to Rust, and they use nothing beyond the standard library.
 
 ## Getting started
 
@@ -25,6 +25,23 @@ cargo run --bin 001_hello_world
 4. Do the `TRY IT` exercise at the bottom.
 
 A few programs fail on purpose, to show what failure looks like. Their top comment says so.
+
+## Quizzes
+
+Each section ends with a quiz, 432 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+
+```sh
+./quiz 5      # check quiz 5
+./quiz 5 3    # check only challenge 3, with full details
+```
+
+1. Open the quiz file, such as `quizzes/tests/05_ownership.rs`.
+2. Replace each `todo!()` with your own code. Every challenge names the lesson to go back to if you are stuck.
+3. Run the quiz as often as you like. It lists each challenge as `ok`, `todo` or `FAILED`, and shows your score.
+
+Worked answers are in `quizzes/solutions`. To start a quiz again, run `git restore quizzes/tests/05_ownership.rs`.
+
+Without the script: `cargo test -p quizzes --test 05_ownership`
 
 ## Lessons
 
@@ -62,6 +79,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [007](src/bin/007_precision.rs) Precision
 - [008](src/bin/008_print_to_stderr.rs) eprintln! and print!
 
+**Quiz 1:** [20 challenges](quizzes/tests/01_printing.rs) ([answers](quizzes/solutions/01_printing.rs))
+
 ### Variables
 
 - [009](src/bin/009_let.rs) Creating variables with let
@@ -72,6 +91,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [014](src/bin/014_const.rs) Constants
 - [015](src/bin/015_static.rs) Statics
 - [016](src/bin/016_unused_variables.rs) Unused variables and underscores
+
+**Quiz 2:** [20 challenges](quizzes/tests/02_variables.rs) ([answers](quizzes/solutions/02_variables.rs))
 
 ### Basic types
 
@@ -88,6 +109,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [027](src/bin/027_bit_operations.rs) Bit operations
 - [028](src/bin/028_tuples.rs) Tuples
 - [029](src/bin/029_unit.rs) The unit type ()
+
+**Quiz 3:** [35 challenges](quizzes/tests/03_basic_types.rs) ([answers](quizzes/solutions/03_basic_types.rs))
 
 ### Functions and control flow
 
@@ -107,6 +130,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [043](src/bin/043_loop_labels.rs) Loop labels
 - [044](src/bin/044_never_type.rs) Functions that never return
 
+**Quiz 4:** [35 challenges](quizzes/tests/04_functions_and_flow.rs) ([answers](quizzes/solutions/04_functions_and_flow.rs))
+
 ### Ownership and borrowing
 
 - [045](src/bin/045_scope_and_drop.rs) Values are cleaned up when their owner's scope ends
@@ -125,6 +150,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [058](src/bin/058_no_dangling.rs) References can never outlive the value
 - [059](src/bin/059_mem_take_and_replace.rs) Taking a value out of a &mut
 
+**Quiz 5:** [28 challenges](quizzes/tests/05_ownership.rs) ([answers](quizzes/solutions/05_ownership.rs))
+
 ### Arrays, slices and strings
 
 - [060](src/bin/060_arrays.rs) Arrays
@@ -141,6 +168,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [071](src/bin/071_parsing.rs) Turning text into values
 - [072](src/bin/072_string_literals.rs) Special string literals
 
+**Quiz 6:** [35 challenges](quizzes/tests/06_arrays_slices_strings.rs) ([answers](quizzes/solutions/06_arrays_slices_strings.rs))
+
 ### Structs
 
 - [073](src/bin/073_structs.rs) Structs
@@ -152,6 +181,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [079](src/bin/079_associated_functions.rs) Functions without self
 - [080](src/bin/080_derive_debug.rs) Printing your own structs
 - [081](src/bin/081_derive_more.rs) Deriving copying and comparing
+
+**Quiz 7:** [20 challenges](quizzes/tests/07_structs.rs) ([answers](quizzes/solutions/07_structs.rs))
 
 ### Enums and pattern matching
 
@@ -171,6 +202,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [095](src/bin/095_partial_moves.rs) Moving only some fields out
 - [096](src/bin/096_enum_methods.rs) Methods on enums, and matches!
 
+**Quiz 8:** [29 challenges](quizzes/tests/08_enums_and_patterns.rs) ([answers](quizzes/solutions/08_enums_and_patterns.rs))
+
 ### Collections
 
 - [097](src/bin/097_vec.rs) Vec: a growable list
@@ -184,6 +217,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [105](src/bin/105_hashset.rs) HashSet: unique values
 - [106](src/bin/106_btreemap.rs) BTreeMap: a sorted map
 - [107](src/bin/107_binary_heap.rs) BinaryHeap: largest first
+
+**Quiz 9:** [26 challenges](quizzes/tests/09_collections.rs) ([answers](quizzes/solutions/09_collections.rs))
 
 ### Error handling
 
@@ -199,6 +234,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [117](src/bin/117_box_dyn_error.rs) Box\<dyn Error\>: any error at all
 - [118](src/bin/118_collecting_results.rs) Many results at once
 
+**Quiz 10:** [20 challenges](quizzes/tests/10_errors.rs) ([answers](quizzes/solutions/10_errors.rs))
+
 ### Modules
 
 - [119](src/bin/119_modules.rs) Modules and pub
@@ -206,6 +243,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [121](src/bin/121_private_fields.rs) Private struct fields
 - [122](src/bin/122_module_files/main.rs) A module in its own file
 - [123](src/bin/123_nested_modules/main.rs) Nested modules, super and re-exports
+
+**Quiz 11:** [10 challenges](quizzes/tests/11_modules.rs) ([answers](quizzes/solutions/11_modules.rs))
 
 ### Generics and traits
 
@@ -230,6 +269,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [142](src/bin/142_const_generics.rs) Const generics
 - [143](src/bin/143_blanket_impls.rs) Implementing a trait for every type that fits
 
+**Quiz 12:** [26 challenges](quizzes/tests/12_generics_and_traits.rs) ([answers](quizzes/solutions/12_generics_and_traits.rs))
+
 ### Lifetimes
 
 - [144](src/bin/144_why_lifetimes.rs) Why lifetimes exist
@@ -238,6 +279,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [147](src/bin/147_lifetimes_in_structs.rs) Structs that hold references
 - [148](src/bin/148_static_lifetime.rs) The 'static lifetime
 - [149](src/bin/149_lifetimes_and_generics.rs) Several lifetimes, and lifetimes with generics
+
+**Quiz 13:** [12 challenges](quizzes/tests/13_lifetimes.rs) ([answers](quizzes/solutions/13_lifetimes.rs))
 
 ### Closures
 
@@ -248,6 +291,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [154](src/bin/154_fn_mut.rs) FnMut: closures that change something
 - [155](src/bin/155_fn_once.rs) FnOnce: closures that can run only once
 - [156](src/bin/156_returning_closures.rs) Returning and storing closures
+
+**Quiz 14:** [16 challenges](quizzes/tests/14_closures.rs) ([answers](quizzes/solutions/14_closures.rs))
 
 ### Iterators
 
@@ -265,6 +310,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [168](src/bin/168_windows_and_chunks.rs) Working on groups of neighbours
 - [169](src/bin/169_custom_iterator.rs) Writing your own iterator
 
+**Quiz 15:** [35 challenges](quizzes/tests/15_iterators.rs) ([answers](quizzes/solutions/15_iterators.rs))
+
 ### Smart pointers
 
 - [170](src/bin/170_box.rs) Box: a value on the heap
@@ -278,12 +325,16 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [178](src/bin/178_weak.rs) Weak: references that do not own
 - [179](src/bin/179_cow.rs) Cow: borrow if possible, copy if needed
 
+**Quiz 16:** [14 challenges](quizzes/tests/16_smart_pointers.rs) ([answers](quizzes/solutions/16_smart_pointers.rs))
+
 ### Testing
 
 - [180](src/bin/180_tests.rs) Writing a test
 - [181](src/bin/181_assertions.rs) Kinds of assertion
 - [182](src/bin/182_should_panic.rs) Testing for panics, and ignoring tests
 - [183](src/bin/183_tests_with_result.rs) Tests that return a Result
+
+**Quiz 17:** [8 challenges](quizzes/tests/17_testing.rs) ([answers](quizzes/solutions/17_testing.rs))
 
 ### Concurrency
 
@@ -298,12 +349,16 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [192](src/bin/192_atomics.rs) Atomics: numbers without a lock
 - [193](src/bin/193_send_and_sync.rs) Send and Sync
 
+**Quiz 18:** [14 challenges](quizzes/tests/18_concurrency.rs) ([answers](quizzes/solutions/18_concurrency.rs))
+
 ### Async
 
 - [194](src/bin/194_async_is_lazy.rs) async functions do nothing by themselves
 - [195](src/bin/195_polling.rs) Driving a future by hand
 - [196](src/bin/196_await_and_executor.rs) await, and a small executor
 - [197](src/bin/197_custom_future.rs) Writing your own future
+
+**Quiz 19:** [6 challenges](quizzes/tests/19_async.rs) ([answers](quizzes/solutions/19_async.rs))
 
 ### Macros
 
@@ -313,6 +368,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [201](src/bin/201_macro_arms.rs) Macros with several patterns
 - [202](src/bin/202_recursive_macros.rs) Recursive macros
 
+**Quiz 20:** [10 challenges](quizzes/tests/20_macros.rs) ([answers](quizzes/solutions/20_macros.rs))
+
 ### Unsafe Rust
 
 - [203](src/bin/203_raw_pointers.rs) unsafe and raw pointers
@@ -321,6 +378,8 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [206](src/bin/206_extern_c.rs) Calling C functions
 - [207](src/bin/207_static_mut.rs) static mut, and what to use instead
 
+**Quiz 21:** [8 challenges](quizzes/tests/21_unsafe.rs) ([answers](quizzes/solutions/21_unsafe.rs))
+
 ### Programs
 
 - [208](src/bin/208_arguments.rs) Command-line arguments
@@ -328,3 +387,5 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 - [210](src/bin/210_files.rs) Reading and writing files
 - [211](src/bin/211_exit_codes.rs) Exit codes
 - [212](src/bin/212_calculator.rs) Putting it together: a calculator
+
+**Quiz 22:** [5 challenges](quizzes/tests/22_programs.rs) ([answers](quizzes/solutions/22_programs.rs))

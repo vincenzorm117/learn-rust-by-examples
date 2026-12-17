@@ -26,3 +26,5 @@ lines");
 
 // TRY IT: write a raw string that contains the characters "# inside it. Hint:
 // use more # signs.
+//
+// Next: ./quiz 6 (Arrays, slices and strings)

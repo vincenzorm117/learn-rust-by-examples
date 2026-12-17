@@ -35,3 +35,5 @@ fn main() {
 
 // TRY IT: add a method that describes the task in words, including the
 // percentage.
+//
+// Next: ./quiz 8 (Enums and pattern matching)

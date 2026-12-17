@@ -29,3 +29,5 @@ fn main() {
 
 // TRY IT: write counter() returning impl FnMut() -> u32 that yields 1, 2, 3,
 // and so on.
+//
+// Next: ./quiz 14 (Closures)

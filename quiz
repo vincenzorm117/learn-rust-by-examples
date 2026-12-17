@@ -1,0 +1,51 @@
+#!/bin/sh
+# Check your answers to a quiz: ./quiz 5
+# Check a single challenge, with full details: ./quiz 5 3
+cd "$(dirname "$0")" || exit 1
+
+usage() {
+    echo "usage: ./quiz <quiz number> [challenge number]" >&2
+    exit 2
+}
+
+# Turns 5 or 05 into 05; anything that is not a number is an error.
+two_digits() {
+    case "$1" in
+        ''|*[!0-9]*) usage ;;
+    esac
+    number=$(printf '%s' "$1" | sed 's/^0*//')
+    printf '%02d' "${number:-0}"
+}
+
+quiz=$(two_digits "$1") || exit 2
+file=$(ls quizzes/tests/"$quiz"_*.rs 2>/dev/null)
+[ -n "$file" ] || { echo "no quiz $quiz" >&2; exit 2; }
+name=$(basename "$file" .rs)
+
+if [ $# -gt 1 ]; then
+    challenge=$(two_digits "$2") || exit 2
+    grep -q "^fn c${challenge}_" "$file" || { echo "quiz $quiz has no challenge $challenge" >&2; exit 2; }
+    exec cargo test --quiet -p quizzes --test "$name" -- "c${challenge}_"
+fi
+
+# Build first, so that compiler errors are shown in full.
+cargo test --quiet -p quizzes --test "$name" --no-run || exit 1
+
+cargo test --quiet -p quizzes --test "$name" -- --format pretty --test-threads 1 2>/dev/null | awk '
+    /^test c[0-9]/ { order[++count] = $2; passed[$2] = ($NF == "ok"); next }
+    /^---- .* stdout ----$/ { current = $2; next }
+    /^failures:$/ || /^test result/ { current = ""; next }
+    current != "" {
+        if ($0 ~ /^not (yet )?implemented/) todo[current] = 1
+        if ($0 !~ /^note: / && $0 !~ /^$/ && $0 !~ /^thread /) details[current] = details[current] "        " $0 "\n"
+    }
+    END {
+        for (i = 1; i <= count; i++) {
+            name = order[i]
+            if (passed[name]) { solved++; print "  ok      " name }
+            else if (todo[name]) print "  todo    " name
+            else { print "  FAILED  " name; printf "%s", details[name] }
+        }
+        printf "\n%d of %d solved\n", solved, count
+        exit solved != count
+    }'

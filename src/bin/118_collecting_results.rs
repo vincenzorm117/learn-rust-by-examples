@@ -27,3 +27,5 @@ fn main() {
 }
 
 // TRY IT: change the loop to also count how many parts were skipped.
+//
+// Next: ./quiz 10 (Error handling)

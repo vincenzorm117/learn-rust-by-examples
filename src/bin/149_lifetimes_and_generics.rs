@@ -38,3 +38,5 @@ fn main() {
 }
 
 // TRY IT: use one lifetime for both fields and see what breaks in main.
+//
+// Next: ./quiz 13 (Lifetimes)

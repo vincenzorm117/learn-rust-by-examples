@@ -19,3 +19,5 @@ fn main() {
 
 // TRY IT: print the size of (i32, i32) and of (i32, u8). The second may
 // surprise you: alignment adds padding.
+//
+// Next: ./quiz 3 (Basic types)
