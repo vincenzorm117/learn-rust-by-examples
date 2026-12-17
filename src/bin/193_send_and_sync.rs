@@ -29,3 +29,5 @@ fn main() {
 
 // TRY IT: find out whether Cell<i32> and Mutex<i32> are Send, Sync, both or
 // neither.
+//
+// Next: ./quiz 18 (Concurrency)

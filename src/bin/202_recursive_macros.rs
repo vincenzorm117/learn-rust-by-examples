@@ -33,3 +33,5 @@ fn main() {
 }
 
 // TRY IT: write an `all!` macro that joins any number of conditions with &&.
+//
+// Next: ./quiz 20 (Macros)

@@ -35,3 +35,5 @@ fn main() {
 
 // TRY IT: call get_or_init a second time with different text and print the
 // result.
+//
+// Next: ./quiz 21 (Unsafe Rust)

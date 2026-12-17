@@ -33,3 +33,5 @@ fn main() {
 
 // TRY IT: remove PartialEq from Point only. Why does Named stop compiling as
 // well?
+//
+// Next: ./quiz 7 (Structs)

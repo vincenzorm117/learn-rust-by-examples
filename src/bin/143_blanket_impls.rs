@@ -29,3 +29,5 @@ fn main() {
 
 // TRY IT: write a trait that adds an is_blank method to str (impl Blank for
 // str).
+//
+// Next: ./quiz 12 (Generics and traits)

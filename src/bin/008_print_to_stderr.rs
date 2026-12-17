@@ -15,3 +15,5 @@ fn main() {
 }
 
 // TRY IT: run `./run 8 2>/dev/null` and see which line disappears.
+//
+// Next: ./quiz 1 (Printing)

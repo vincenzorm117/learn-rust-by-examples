@@ -21,3 +21,5 @@ fn send(draft: &mut String) -> String {
 }
 
 // TRY IT: use std::mem::swap to exchange the contents of two String variables.
+//
+// Next: ./quiz 5 (Ownership and borrowing)

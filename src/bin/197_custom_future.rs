@@ -73,3 +73,5 @@ fn main() {
 
 // TRY IT: remove the waker.wake() line. Why does the program hang? (Ctrl-C
 // stops it.)
+//
+// Next: ./quiz 19 (Async)

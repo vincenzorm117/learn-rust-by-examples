@@ -24,3 +24,5 @@ fn give_up(reason: &str) -> ! {
 
 // TRY IT: make n even and run it again. Then try changing `!` to `i32`: why
 // does that still compile?
+//
+// Next: ./quiz 4 (Functions and control flow)

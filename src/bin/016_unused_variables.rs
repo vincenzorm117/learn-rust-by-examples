@@ -19,3 +19,5 @@ fn main() {
 
 // TRY IT: remove the underscore from `_planned` and look at the warning. The
 // program still runs.
+//
+// Next: ./quiz 2 (Variables)

@@ -181,3 +181,5 @@ mod tests {
 
 // TRY IT: add a ^ operator for powers (2 ^ 3 ^ 2 is 512, since it groups from
 // the right), then a test for it. You have finished the course!
+//
+// Next: ./quiz 22 (Programs)
