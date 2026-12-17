@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 464 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 472 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -416,6 +416,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [Cargo and tooling](#cargo-and-tooling) (219-225)
 - [Time](#time) (226-230)
 - [Paths and processes](#paths-and-processes) (231-236)
+- [I/O traits](#io-traits) (237-241)
 
 ### rustc and linking
 
@@ -462,3 +463,13 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [236](26_paths_and_processes/236_pipes.rs) Talking to a running program
 
 **Quiz 26:** [8 challenges](26_paths_and_processes/quiz.rs) ([answers](26_paths_and_processes/quiz_answers.rs))
+
+### I/O traits
+
+- [237](27_io_traits/237_read_and_write.rs) The Read and Write traits
+- [238](27_io_traits/238_cursor_and_seek.rs) Cursor: a reader and writer in memory
+- [239](27_io_traits/239_buffering.rs) Buffered reading and writing
+- [240](27_io_traits/240_copy_and_adapters.rs) Copying, and combining readers
+- [241](27_io_traits/241_your_own_reader_and_writer.rs) Your own readers and writers
+
+**Quiz 27:** [8 challenges](27_io_traits/quiz.rs) ([answers](27_io_traits/quiz_answers.rs))

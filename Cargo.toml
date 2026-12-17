@@ -876,3 +876,24 @@ path = "26_paths_and_processes/236_pipes.rs"
 name = "26_paths_and_processes"
 path = "26_paths_and_processes/quiz.rs"
 test = false
+
+# 27_io_traits
+[[bin]]
+name = "237_read_and_write"
+path = "27_io_traits/237_read_and_write.rs"
+[[bin]]
+name = "238_cursor_and_seek"
+path = "27_io_traits/238_cursor_and_seek.rs"
+[[bin]]
+name = "239_buffering"
+path = "27_io_traits/239_buffering.rs"
+[[bin]]
+name = "240_copy_and_adapters"
+path = "27_io_traits/240_copy_and_adapters.rs"
+[[bin]]
+name = "241_your_own_reader_and_writer"
+path = "27_io_traits/241_your_own_reader_and_writer.rs"
+[[test]]
+name = "27_io_traits"
+path = "27_io_traits/quiz.rs"
+test = false
