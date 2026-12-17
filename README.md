@@ -45,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 504 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 512 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -421,6 +421,7 @@ Optional sections that go beyond the core course. Take them in any order once yo
 - [Networking](#networking) (247-251)
 - [libSystem](#libsystem) (252-256) *(macOS)*
 - [SQLite](#sqlite) (257-261) *(macOS)*
+- [zlib and CommonCrypto](#zlib-and-commoncrypto) (262-266) *(macOS)*
 
 ### rustc and linking
 
@@ -521,3 +522,15 @@ These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_a
 - [261](31_macos_sqlite/261_safe_wrapper.rs) A safe Rust interface to SQLite
 
 **Quiz 31:** [8 challenges](31_macos_sqlite/quiz.rs) ([answers](31_macos_sqlite/quiz_answers.rs))
+
+### zlib and CommonCrypto
+
+*Needs macOS.*
+
+- [262](32_macos_zlib_and_crypto/262_checksums.rs) zlib: checksums
+- [263](32_macos_zlib_and_crypto/263_compression.rs) zlib: compressing and decompressing
+- [264](32_macos_zlib_and_crypto/264_sha256.rs) CommonCrypto: SHA-256
+- [265](32_macos_zlib_and_crypto/265_hmac.rs) CommonCrypto: HMAC, signing messages
+- [266](32_macos_zlib_and_crypto/266_random_bytes.rs) Secure random numbers
+
+**Quiz 32:** [8 challenges](32_macos_zlib_and_crypto/quiz.rs) ([answers](32_macos_zlib_and_crypto/quiz_answers.rs))

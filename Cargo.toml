@@ -981,3 +981,24 @@ path = "31_macos_sqlite/261_safe_wrapper.rs"
 name = "31_macos_sqlite"
 path = "31_macos_sqlite/quiz.rs"
 test = false
+
+# 32_macos_zlib_and_crypto
+[[bin]]
+name = "262_checksums"
+path = "32_macos_zlib_and_crypto/262_checksums.rs"
+[[bin]]
+name = "263_compression"
+path = "32_macos_zlib_and_crypto/263_compression.rs"
+[[bin]]
+name = "264_sha256"
+path = "32_macos_zlib_and_crypto/264_sha256.rs"
+[[bin]]
+name = "265_hmac"
+path = "32_macos_zlib_and_crypto/265_hmac.rs"
+[[bin]]
+name = "266_random_bytes"
+path = "32_macos_zlib_and_crypto/266_random_bytes.rs"
+[[test]]
+name = "32_macos_zlib_and_crypto"
+path = "32_macos_zlib_and_crypto/quiz.rs"
+test = false
