@@ -12,7 +12,21 @@ number=$(printf '%s' "$1" | sed 's/^0*//')
 shift
 prefix=$(printf '%03d' "${number:-0}")
 
+# Lessons that use crates list required-features in Cargo.toml.
+features() {
+    awk -v name="$1" '
+        /^\[\[/ { inside = 0 }
+        $0 == "name = \"" name "\"" { inside = 1 }
+        inside && /^required-features/ {
+            sub(/^[^[]*\[/, ""); sub(/\].*/, ""); gsub(/[" ]/, "")
+            print "--features=" $0
+            exit
+        }
+    ' Cargo.toml
+}
+
 for path in [0-9][0-9]_*/"$prefix"_*; do
     [ -e "$path" ] || { echo "no lesson $prefix" >&2; exit 2; }
-    exec cargo run --quiet --bin "$(basename "$path" .rs)" -- "$@"
+    name=$(basename "$path" .rs)
+    exec cargo run --quiet $(features "$name") --bin "$name" -- "$@"
 done

@@ -54,6 +54,34 @@
             },
             "args": "${input:quizFilter}",
             "cwd": "${workspaceFolder}"
+        },
+        {
+            // For bonus lessons that use crates (section 34 and up).
+            "name": "Lesson with crates: current file",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": ["build", "--bin=${fileBasenameNoExtension}", "--features=crates"]
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // For bonus quizzes that use crates (section 34 and up).
+            "name": "Quiz with crates: current file",
+            "type": "lldb",
+            "request": "launch",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--test=${fileDirnameBasename}",
+                    "--features=crates"
+                ],
+                "filter": { "kind": "test" }
+            },
+            "args": "${input:quizFilter}",
+            "cwd": "${workspaceFolder}"
         }
     ],
     "inputs": [

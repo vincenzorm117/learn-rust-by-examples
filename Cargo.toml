@@ -6,6 +6,22 @@ publish = false
 autobins = false
 autotests = false
 
+# The core course and most bonus sections use only the standard library. The
+# bonus sections about crates (34 and up) need these, so they are optional,
+# and only built with `--features crates`. ./run and ./quiz add that flag by
+# themselves for the lessons and quizzes that have required-features.
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+serde_json = { version = "1.0.157", optional = true }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "time", "net", "sync", "io-util"], optional = true }
+rand = { version = "0.10.5", optional = true }
+regex = { version = "1.13.2", optional = true }
+rayon = { version = "1.12.0", optional = true }
+clap = { version = "4.6.10", features = ["derive"], optional = true }
+
+[features]
+crates = ["dep:serde", "dep:serde_json", "dep:tokio", "dep:rand", "dep:regex", "dep:rayon", "dep:clap"]
+
 # Each section is a folder holding its lessons, its quiz (quiz.rs) and worked
 # answers (quiz_answers.rs). Lessons are listed here because they are not in
 # src/bin, so Cargo cannot find them on its own. To add a lesson, add a [[bin]].
@@ -780,3 +796,331 @@ path = "22_programs/212_calculator.rs"
 name = "22_programs"
 path = "22_programs/quiz.rs"
 test = false
+
+# 23_rustc_and_linking
+[[bin]]
+name = "213_rustc_by_hand"
+path = "23_rustc_and_linking/213_rustc_by_hand.rs"
+[[bin]]
+name = "214_what_the_compiler_emits"
+path = "23_rustc_and_linking/214_what_the_compiler_emits.rs"
+[[bin]]
+name = "215_static_linking"
+path = "23_rustc_and_linking/215_static_linking.rs"
+[[bin]]
+name = "216_c_libraries"
+path = "23_rustc_and_linking/216_c_libraries.rs"
+[[bin]]
+name = "217_dynamic_linking"
+path = "23_rustc_and_linking/217_dynamic_linking.rs"
+[[bin]]
+name = "218_loading_at_run_time"
+path = "23_rustc_and_linking/218_loading_at_run_time.rs"
+[[test]]
+name = "23_rustc_and_linking"
+path = "23_rustc_and_linking/quiz.rs"
+test = false
+
+# 24_cargo_and_tooling
+[[bin]]
+name = "219_what_cargo_does"
+path = "24_cargo_and_tooling/219_what_cargo_does.rs"
+[[bin]]
+name = "220_profiles"
+path = "24_cargo_and_tooling/220_profiles.rs"
+[[bin]]
+name = "221_workspaces"
+path = "24_cargo_and_tooling/221_workspaces.rs"
+[[bin]]
+name = "222_features"
+path = "24_cargo_and_tooling/222_features.rs"
+[[bin]]
+name = "223_build_scripts"
+path = "24_cargo_and_tooling/223_build_scripts.rs"
+[[bin]]
+name = "224_docs_and_doctests"
+path = "24_cargo_and_tooling/224_docs_and_doctests.rs"
+[[bin]]
+name = "225_toolbox"
+path = "24_cargo_and_tooling/225_toolbox.rs"
+[[test]]
+name = "24_cargo_and_tooling"
+path = "24_cargo_and_tooling/quiz.rs"
+test = false
+
+# 25_time
+[[bin]]
+name = "226_duration"
+path = "25_time/226_duration.rs"
+[[bin]]
+name = "227_instant"
+path = "25_time/227_instant.rs"
+[[bin]]
+name = "228_system_time"
+path = "25_time/228_system_time.rs"
+[[bin]]
+name = "229_sleep_and_timeouts"
+path = "25_time/229_sleep_and_timeouts.rs"
+[[bin]]
+name = "230_dates_by_hand"
+path = "25_time/230_dates_by_hand.rs"
+[[test]]
+name = "25_time"
+path = "25_time/quiz.rs"
+test = false
+
+# 26_paths_and_processes
+[[bin]]
+name = "231_paths"
+path = "26_paths_and_processes/231_paths.rs"
+[[bin]]
+name = "232_directories"
+path = "26_paths_and_processes/232_directories.rs"
+[[bin]]
+name = "233_metadata"
+path = "26_paths_and_processes/233_metadata.rs"
+[[bin]]
+name = "234_environment"
+path = "26_paths_and_processes/234_environment.rs"
+[[bin]]
+name = "235_running_programs"
+path = "26_paths_and_processes/235_running_programs.rs"
+[[bin]]
+name = "236_pipes"
+path = "26_paths_and_processes/236_pipes.rs"
+[[test]]
+name = "26_paths_and_processes"
+path = "26_paths_and_processes/quiz.rs"
+test = false
+
+# 27_io_traits
+[[bin]]
+name = "237_read_and_write"
+path = "27_io_traits/237_read_and_write.rs"
+[[bin]]
+name = "238_cursor_and_seek"
+path = "27_io_traits/238_cursor_and_seek.rs"
+[[bin]]
+name = "239_buffering"
+path = "27_io_traits/239_buffering.rs"
+[[bin]]
+name = "240_copy_and_adapters"
+path = "27_io_traits/240_copy_and_adapters.rs"
+[[bin]]
+name = "241_your_own_reader_and_writer"
+path = "27_io_traits/241_your_own_reader_and_writer.rs"
+[[test]]
+name = "27_io_traits"
+path = "27_io_traits/quiz.rs"
+test = false
+
+# 28_sync_extras
+[[bin]]
+name = "242_once_lock"
+path = "28_sync_extras/242_once_lock.rs"
+[[bin]]
+name = "243_lazy_lock"
+path = "28_sync_extras/243_lazy_lock.rs"
+[[bin]]
+name = "244_condvar"
+path = "28_sync_extras/244_condvar.rs"
+[[bin]]
+name = "245_barrier"
+path = "28_sync_extras/245_barrier.rs"
+[[bin]]
+name = "246_bounded_channels_and_pools"
+path = "28_sync_extras/246_bounded_channels_and_pools.rs"
+[[test]]
+name = "28_sync_extras"
+path = "28_sync_extras/quiz.rs"
+test = false
+
+# 29_networking
+[[bin]]
+name = "247_addresses"
+path = "29_networking/247_addresses.rs"
+[[bin]]
+name = "248_tcp"
+path = "29_networking/248_tcp.rs"
+[[bin]]
+name = "249_line_protocol"
+path = "29_networking/249_line_protocol.rs"
+[[bin]]
+name = "250_udp"
+path = "29_networking/250_udp.rs"
+[[bin]]
+name = "251_http_by_hand"
+path = "29_networking/251_http_by_hand.rs"
+[[test]]
+name = "29_networking"
+path = "29_networking/quiz.rs"
+test = false
+
+# 30_macos_libsystem
+[[bin]]
+name = "252_process_ids"
+path = "30_macos_libsystem/252_process_ids.rs"
+[[bin]]
+name = "253_uname"
+path = "30_macos_libsystem/253_uname.rs"
+[[bin]]
+name = "254_sysctl"
+path = "30_macos_libsystem/254_sysctl.rs"
+[[bin]]
+name = "255_local_time"
+path = "30_macos_libsystem/255_local_time.rs"
+[[bin]]
+name = "256_errno"
+path = "30_macos_libsystem/256_errno.rs"
+[[test]]
+name = "30_macos_libsystem"
+path = "30_macos_libsystem/quiz.rs"
+test = false
+
+# 31_macos_sqlite
+[[bin]]
+name = "257_open_and_close"
+path = "31_macos_sqlite/257_open_and_close.rs"
+[[bin]]
+name = "258_exec"
+path = "31_macos_sqlite/258_exec.rs"
+[[bin]]
+name = "259_prepared_statements"
+path = "31_macos_sqlite/259_prepared_statements.rs"
+[[bin]]
+name = "260_reading_columns"
+path = "31_macos_sqlite/260_reading_columns.rs"
+[[bin]]
+name = "261_safe_wrapper"
+path = "31_macos_sqlite/261_safe_wrapper.rs"
+[[test]]
+name = "31_macos_sqlite"
+path = "31_macos_sqlite/quiz.rs"
+test = false
+
+# 32_macos_zlib_and_crypto
+[[bin]]
+name = "262_checksums"
+path = "32_macos_zlib_and_crypto/262_checksums.rs"
+[[bin]]
+name = "263_compression"
+path = "32_macos_zlib_and_crypto/263_compression.rs"
+[[bin]]
+name = "264_sha256"
+path = "32_macos_zlib_and_crypto/264_sha256.rs"
+[[bin]]
+name = "265_hmac"
+path = "32_macos_zlib_and_crypto/265_hmac.rs"
+[[bin]]
+name = "266_random_bytes"
+path = "32_macos_zlib_and_crypto/266_random_bytes.rs"
+[[test]]
+name = "32_macos_zlib_and_crypto"
+path = "32_macos_zlib_and_crypto/quiz.rs"
+test = false
+
+# 33_macos_corefoundation_objc
+[[bin]]
+name = "267_cfstring"
+path = "33_macos_corefoundation_objc/267_cfstring.rs"
+[[bin]]
+name = "268_cf_ownership"
+path = "33_macos_corefoundation_objc/268_cf_ownership.rs"
+[[bin]]
+name = "269_cf_collections"
+path = "33_macos_corefoundation_objc/269_cf_collections.rs"
+[[bin]]
+name = "270_objc_runtime"
+path = "33_macos_corefoundation_objc/270_objc_runtime.rs"
+[[bin]]
+name = "271_foundation"
+path = "33_macos_corefoundation_objc/271_foundation.rs"
+[[test]]
+name = "33_macos_corefoundation_objc"
+path = "33_macos_corefoundation_objc/quiz.rs"
+test = false
+
+# 34_serde_json
+[[bin]]
+name = "272_serde_basics"
+path = "34_serde_json/272_serde_basics.rs"
+required-features = ["crates"]
+[[bin]]
+name = "273_serde_errors"
+path = "34_serde_json/273_serde_errors.rs"
+required-features = ["crates"]
+[[bin]]
+name = "274_serde_attributes"
+path = "34_serde_json/274_serde_attributes.rs"
+required-features = ["crates"]
+[[bin]]
+name = "275_serde_enums"
+path = "34_serde_json/275_serde_enums.rs"
+required-features = ["crates"]
+[[bin]]
+name = "276_json_values"
+path = "34_serde_json/276_json_values.rs"
+required-features = ["crates"]
+[[test]]
+name = "34_serde_json"
+path = "34_serde_json/quiz.rs"
+test = false
+required-features = ["crates"]
+
+# 35_tokio
+[[bin]]
+name = "277_tokio_main"
+path = "35_tokio/277_tokio_main.rs"
+required-features = ["crates"]
+[[bin]]
+name = "278_tasks"
+path = "35_tokio/278_tasks.rs"
+required-features = ["crates"]
+[[bin]]
+name = "279_select_and_timeouts"
+path = "35_tokio/279_select_and_timeouts.rs"
+required-features = ["crates"]
+[[bin]]
+name = "280_async_channels"
+path = "35_tokio/280_async_channels.rs"
+required-features = ["crates"]
+[[bin]]
+name = "281_async_tcp"
+path = "35_tokio/281_async_tcp.rs"
+required-features = ["crates"]
+[[test]]
+name = "35_tokio"
+path = "35_tokio/quiz.rs"
+test = false
+required-features = ["crates"]
+
+# 36_utility_crates
+[[bin]]
+name = "282_rand"
+path = "36_utility_crates/282_rand.rs"
+required-features = ["crates"]
+[[bin]]
+name = "283_regex"
+path = "36_utility_crates/283_regex.rs"
+required-features = ["crates"]
+[[bin]]
+name = "284_regex_captures"
+path = "36_utility_crates/284_regex_captures.rs"
+required-features = ["crates"]
+[[bin]]
+name = "285_rayon"
+path = "36_utility_crates/285_rayon.rs"
+required-features = ["crates"]
+[[bin]]
+name = "286_clap"
+path = "36_utility_crates/286_clap.rs"
+required-features = ["crates"]
+[[bin]]
+name = "287_clap_subcommands"
+path = "36_utility_crates/287_clap_subcommands.rs"
+required-features = ["crates"]
+[[test]]
+name = "36_utility_crates"
+path = "36_utility_crates/quiz.rs"
+test = false
+required-features = ["crates"]

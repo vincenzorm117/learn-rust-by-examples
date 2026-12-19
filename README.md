@@ -2,6 +2,8 @@
 
 212 tiny Rust programs, in order. Each one teaches a single new thing, and builds only on the ones before it. After each section, a quiz of small coding challenges lets you test yourself. They are written for people who can already program but are new to Rust, and they use nothing beyond the standard library.
 
+After the core course come optional [bonus modules](#bonus-modules) (lessons 213 and up): how rustc and Cargo build and link programs, more of the standard library, libraries that come with macOS, and popular crates.
+
 ## Getting started
 
 Install Rust from [rustup.rs](https://rustup.rs), then run a lesson by its number:
@@ -43,7 +45,7 @@ A few programs fail on purpose, to show what failure looks like. Their top comme
 
 ## Quizzes
 
-Each section ends with a quiz, 432 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
+Each section ends with a quiz, 544 challenges in all. The early quizzes have many one-line challenges, and the later ones have fewer but larger ones.
 
 ```sh
 ./quiz 5      # check quiz 5
@@ -82,6 +84,7 @@ Without the script: `cargo test --test 05_ownership`
 - [Macros](#macros) (198-202)
 - [Unsafe Rust](#unsafe-rust) (203-207)
 - [Programs](#programs) (208-212)
+- [Bonus modules](#bonus-modules) (213 and up)
 
 ### Printing
 
@@ -404,3 +407,183 @@ Without the script: `cargo test --test 05_ownership`
 - [212](22_programs/212_calculator.rs) Putting it together: a calculator
 
 **Quiz 22:** [5 challenges](22_programs/quiz.rs) ([answers](22_programs/quiz_answers.rs))
+
+## Bonus modules
+
+Optional sections that go beyond the core course. Take them in any order once you have finished it. Sections marked *(macOS)* call libraries that come with macOS through `extern "C"` (lesson 206); on other systems their lessons only print a notice, and their quizzes have no tests. Sections marked *(crates)* use popular libraries from [crates.io](https://crates.io), which Cargo downloads the first time you build one of them. They sit behind a feature called `crates`, so the rest of the course never builds them; `./run` and `./quiz` turn it on when needed, and without the scripts you add it yourself: `cargo run --features crates --bin 272_serde_basics`.
+
+- [rustc and linking](#rustc-and-linking) (213-218)
+- [Cargo and tooling](#cargo-and-tooling) (219-225)
+- [Time](#time) (226-230)
+- [Paths and processes](#paths-and-processes) (231-236)
+- [I/O traits](#io-traits) (237-241)
+- [Sync extras](#sync-extras) (242-246)
+- [Networking](#networking) (247-251)
+- [libSystem](#libsystem) (252-256) *(macOS)*
+- [SQLite](#sqlite) (257-261) *(macOS)*
+- [zlib and CommonCrypto](#zlib-and-commoncrypto) (262-266) *(macOS)*
+- [CoreFoundation and Objective-C](#corefoundation-and-objective-c) (267-271) *(macOS)*
+- [serde and JSON](#serde-and-json) (272-276) *(crates)*
+- [tokio](#tokio) (277-281) *(crates)*
+- [Popular crates](#popular-crates) (282-287) *(crates)*
+
+### rustc and linking
+
+- [213](23_rustc_and_linking/213_rustc_by_hand.rs) Compiling with rustc by hand
+- [214](23_rustc_and_linking/214_what_the_compiler_emits.rs) What the compiler produces
+- [215](23_rustc_and_linking/215_static_linking.rs) Libraries and static linking
+- [216](23_rustc_and_linking/216_c_libraries.rs) Libraries that C can use
+- [217](23_rustc_and_linking/217_dynamic_linking.rs) Dynamic linking
+- [218](23_rustc_and_linking/218_loading_at_run_time.rs) Loading a library while running
+
+**Quiz 23:** [8 challenges](23_rustc_and_linking/quiz.rs) ([answers](23_rustc_and_linking/quiz_answers.rs))
+
+### Cargo and tooling
+
+These lessons drive a small workspace, [24\_cargo\_and\_tooling/demo](24_cargo_and_tooling/demo), which you can also build yourself.
+
+- [219](24_cargo_and_tooling/219_what_cargo_does.rs) What Cargo does for you
+- [220](24_cargo_and_tooling/220_profiles.rs) Profiles: debug, release and your own
+- [221](24_cargo_and_tooling/221_workspaces.rs) Packages, workspaces and path dependencies
+- [222](24_cargo_and_tooling/222_features.rs) Features: optional parts of a crate
+- [223](24_cargo_and_tooling/223_build_scripts.rs) Build scripts
+- [224](24_cargo_and_tooling/224_docs_and_doctests.rs) Documentation and doctests
+- [225](24_cargo_and_tooling/225_toolbox.rs) The everyday toolbox
+
+**Quiz 24:** [8 challenges](24_cargo_and_tooling/quiz.rs) ([answers](24_cargo_and_tooling/quiz_answers.rs))
+
+### Time
+
+- [226](25_time/226_duration.rs) Duration: a length of time
+- [227](25_time/227_instant.rs) Instant: measuring how long something takes
+- [228](25_time/228_system_time.rs) SystemTime: the time of day
+- [229](25_time/229_sleep_and_timeouts.rs) Sleeping and waiting with a time limit
+- [230](25_time/230_dates_by_hand.rs) From a timestamp to a date
+
+**Quiz 25:** [8 challenges](25_time/quiz.rs) ([answers](25_time/quiz_answers.rs))
+
+### Paths and processes
+
+- [231](26_paths_and_processes/231_paths.rs) Path and PathBuf
+- [232](26_paths_and_processes/232_directories.rs) Working with folders
+- [233](26_paths_and_processes/233_metadata.rs) Facts about files
+- [234](26_paths_and_processes/234_environment.rs) The program's environment
+- [235](26_paths_and_processes/235_running_programs.rs) Running other programs
+- [236](26_paths_and_processes/236_pipes.rs) Talking to a running program
+
+**Quiz 26:** [8 challenges](26_paths_and_processes/quiz.rs) ([answers](26_paths_and_processes/quiz_answers.rs))
+
+### I/O traits
+
+- [237](27_io_traits/237_read_and_write.rs) The Read and Write traits
+- [238](27_io_traits/238_cursor_and_seek.rs) Cursor: a reader and writer in memory
+- [239](27_io_traits/239_buffering.rs) Buffered reading and writing
+- [240](27_io_traits/240_copy_and_adapters.rs) Copying, and combining readers
+- [241](27_io_traits/241_your_own_reader_and_writer.rs) Your own readers and writers
+
+**Quiz 27:** [8 challenges](27_io_traits/quiz.rs) ([answers](27_io_traits/quiz_answers.rs))
+
+### Sync extras
+
+- [242](28_sync_extras/242_once_lock.rs) OnceLock: set once, read many times
+- [243](28_sync_extras/243_lazy_lock.rs) LazyLock: a static computed on first use
+- [244](28_sync_extras/244_condvar.rs) Condvar: waiting until something is true
+- [245](28_sync_extras/245_barrier.rs) Barrier: waiting for each other
+- [246](28_sync_extras/246_bounded_channels_and_pools.rs) Bounded channels and a pool of workers
+
+**Quiz 28:** [8 challenges](28_sync_extras/quiz.rs) ([answers](28_sync_extras/quiz_answers.rs))
+
+### Networking
+
+- [247](29_networking/247_addresses.rs) Addresses
+- [248](29_networking/248_tcp.rs) TCP: a connection between two programs
+- [249](29_networking/249_line_protocol.rs) A server for many clients, speaking in lines
+- [250](29_networking/250_udp.rs) UDP: single messages
+- [251](29_networking/251_http_by_hand.rs) HTTP by hand
+
+**Quiz 29:** [8 challenges](29_networking/quiz.rs) ([answers](29_networking/quiz_answers.rs))
+
+### libSystem
+
+*Needs macOS.*
+
+- [252](30_macos_libsystem/252_process_ids.rs) libSystem: the C library under std
+- [253](30_macos_libsystem/253_uname.rs) C structs: uname
+- [254](30_macos_libsystem/254_sysctl.rs) sysctl: asking the kernel
+- [255](30_macos_libsystem/255_local_time.rs) Local time with localtime\_r and strftime
+- [256](30_macos_libsystem/256_errno.rs) When C functions fail: errno
+
+**Quiz 30:** [8 challenges](30_macos_libsystem/quiz.rs) ([answers](30_macos_libsystem/quiz_answers.rs))
+
+### SQLite
+
+*Needs macOS.*
+
+- [257](31_macos_sqlite/257_open_and_close.rs) SQLite: opening a database
+- [258](31_macos_sqlite/258_exec.rs) Running SQL with sqlite3\_exec
+- [259](31_macos_sqlite/259_prepared_statements.rs) Prepared statements and parameters
+- [260](31_macos_sqlite/260_reading_columns.rs) Reading rows and columns
+- [261](31_macos_sqlite/261_safe_wrapper.rs) A safe Rust interface to SQLite
+
+**Quiz 31:** [8 challenges](31_macos_sqlite/quiz.rs) ([answers](31_macos_sqlite/quiz_answers.rs))
+
+### zlib and CommonCrypto
+
+*Needs macOS.*
+
+- [262](32_macos_zlib_and_crypto/262_checksums.rs) zlib: checksums
+- [263](32_macos_zlib_and_crypto/263_compression.rs) zlib: compressing and decompressing
+- [264](32_macos_zlib_and_crypto/264_sha256.rs) CommonCrypto: SHA-256
+- [265](32_macos_zlib_and_crypto/265_hmac.rs) CommonCrypto: HMAC, signing messages
+- [266](32_macos_zlib_and_crypto/266_random_bytes.rs) Secure random numbers
+
+**Quiz 32:** [8 challenges](32_macos_zlib_and_crypto/quiz.rs) ([answers](32_macos_zlib_and_crypto/quiz_answers.rs))
+
+### CoreFoundation and Objective-C
+
+*Needs macOS.*
+
+- [267](33_macos_corefoundation_objc/267_cfstring.rs) CoreFoundation: CFString
+- [268](33_macos_corefoundation_objc/268_cf_ownership.rs) Reference counting with Drop and Clone
+- [269](33_macos_corefoundation_objc/269_cf_collections.rs) CFArray, CFDictionary and CFNumber
+- [270](33_macos_corefoundation_objc/270_objc_runtime.rs) Calling Objective-C
+- [271](33_macos_corefoundation_objc/271_foundation.rs) Foundation: asking macOS about itself
+
+**Quiz 33:** [8 challenges](33_macos_corefoundation_objc/quiz.rs) ([answers](33_macos_corefoundation_objc/quiz_answers.rs))
+
+### serde and JSON
+
+*Uses the crates serde and serde\_json.*
+
+- [272](34_serde_json/272_serde_basics.rs) serde: turning data into JSON and back
+- [273](34_serde_json/273_serde_errors.rs) When JSON does not fit
+- [274](34_serde_json/274_serde_attributes.rs) Shaping the JSON with attributes
+- [275](34_serde_json/275_serde_enums.rs) Enums in JSON
+- [276](34_serde_json/276_json_values.rs) JSON without a type: Value and json!
+
+**Quiz 34:** [8 challenges](34_serde_json/quiz.rs) ([answers](34_serde_json/quiz_answers.rs))
+
+### tokio
+
+*Uses the crate tokio. Follows on from [Async](#async).*
+
+- [277](35_tokio/277_tokio_main.rs) tokio: a real async runtime
+- [278](35_tokio/278_tasks.rs) Tasks: tokio::spawn
+- [279](35_tokio/279_select_and_timeouts.rs) select!, timeouts and intervals
+- [280](35_tokio/280_async_channels.rs) Channels between tasks
+- [281](35_tokio/281_async_tcp.rs) An async TCP server
+
+**Quiz 35:** [8 challenges](35_tokio/quiz.rs) ([answers](35_tokio/quiz_answers.rs))
+
+### Popular crates
+
+*Uses the crates rand, regex, rayon and clap.*
+
+- [282](36_utility_crates/282_rand.rs) rand: random numbers
+- [283](36_utility_crates/283_regex.rs) regex: searching text with patterns
+- [284](36_utility_crates/284_regex_captures.rs) regex: taking text apart with captures
+- [285](36_utility_crates/285_rayon.rs) rayon: iterators on every core
+- [286](36_utility_crates/286_clap.rs) clap: command-line arguments, the easy way
+- [287](36_utility_crates/287_clap_subcommands.rs) clap: subcommands
+
+**Quiz 36:** [8 challenges](36_utility_crates/quiz.rs) ([answers](36_utility_crates/quiz_answers.rs))

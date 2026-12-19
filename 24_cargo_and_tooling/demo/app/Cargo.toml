@@ -1,0 +1,13 @@
+[package]
+name = "app"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# A path dependency: another package on disk instead of one from crates.io.
+shapes = { path = "../shapes" }
+
+[features]
+# Turning on app's `words` feature also turns on shapes' `describe` feature.
+words = ["shapes/describe"]
